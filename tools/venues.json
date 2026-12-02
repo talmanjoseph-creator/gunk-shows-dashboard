@@ -75,6 +75,14 @@
     "streetAddress": "95 Stanton St",
     "url": "https://www.arlenesgrocery.net/"
   },
+  "Arlo Williamsburg Ballroom": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11249",
+    "streetAddress": "96 Wythe Ave",
+    "url": "https://www.arlohotels.com/williamsburg/"
+  },
   "B Scene": {
     "addressCountry": "US",
     "addressLocality": "New York",
@@ -272,6 +280,22 @@
     "postalCode": "11385",
     "streetAddress": "68-38 Forest Ave, Storefront B"
   },
+  "Cherry Lane Theatre": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10014",
+    "streetAddress": "38 Commerce St",
+    "url": "https://cherrylanetheatre.org/"
+  },
+  "Church of the Incarnation": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10016",
+    "streetAddress": "209 Madison Ave",
+    "url": "https://www.churchoftheincarnation.org/"
+  },
   "City Winery": {
     "addressCountry": "US",
     "addressLocality": "New York",
@@ -359,6 +383,14 @@
     "postalCode": "11237",
     "streetAddress": "599 Johnson Ave",
     "url": "https://www.elsewhere.club/"
+  },
+  "First Unitarian Congregational Society": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11201",
+    "streetAddress": "119 Pierrepont St",
+    "url": "https://www.fuub.org/"
   },
   "Florence Gould Hall": {
     "addressCountry": "US",
@@ -493,6 +525,14 @@
     "postalCode": "11231",
     "streetAddress": "315 Columbia St",
     "url": "https://jalopytheatre.org/"
+  },
+  "Japan Society": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10017",
+    "streetAddress": "333 E 47th St",
+    "url": "https://japansociety.org/"
   },
   "Joe's Pub": {
     "addressCountry": "US",
@@ -925,6 +965,14 @@
     "postalCode": "11206",
     "streetAddress": "251 Bushwick Ave",
     "url": "https://sleepwalk.nyc/"
+  },
+  "Soho Live": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10013",
+    "streetAddress": "94 Lafayette St",
+    "url": "https://www.soholivenyc.com/"
   },
   "Sony Hall": {
     "addressCountry": "US",
