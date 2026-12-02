@@ -35,6 +35,7 @@ Every show has its own page in `shows/` and every venue in `venues/`. They are g
 - The main list links each show to `shows/<slug>.html`. The slug starts with the full date (`2026-10-09-babys-all-right-cardinal-bloom-630pm`) and is computed twice: `show_slug()` and `unique_slugs()` in `tools/build_pages.py`, and `showSlug()` plus the slug loop in `index.html`. Two rows that would share a name get `-2`, `-3` in list order. Change one side and you must change the other.
 - **Show links are permanent.** The generator only rebuilds pages dated inside `SHOW_META.from`–`SHOW_META.to`; pages from months outside the window stay where they are so shared links keep working.
 - The October 2026 pages were first published without the year (`oct-09-...`). Those addresses are small redirect pages now; leave them in place.
+- When a rebuild renames a show page that is already live (a merge changed its first act or start time), add `"old-name": "new-name"` to `tools/moved_shows.json`. The build writes a redirect page at the old address and leaves it out of the sitemap.
 
 ## Missed connections
 

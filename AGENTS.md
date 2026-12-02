@@ -28,6 +28,8 @@ More than one person and more than one AI agent push to this repo. Read this bef
 - **Copy is short.** Masthead: tagline, the "shows tonight" button, one line of totals. No stats grid, no source paragraph.
 - **Rows show no source badge and there is no source filter.** Sources stay out of the footer too (removed in #37). In the data, `gunk`, `other`, `club`, `both` and `sub` still record where a row came from; `both` means GUNK plus another source, `sub` was sent in by a band.
 - **Out-of-town shows are hidden by default** and tagged when shown.
+- **When a GUNK row merges with a row from another source, GUNK's wording wins except for two things** (`merge()` in `tools/clean_shows.py`): if the other row has a ticket link, its start time stays (GUNK often prints doors); and if GUNK names fewer acts, the other row's fuller lineup stays, with GUNK's spelling for the acts GUNK names. A GUNK-only row keeps GUNK's time and acts.
+- **A live show page that gets a new name needs a redirect.** If a rebuild renames a page that is already on the site (a merge changed its first act or start time), add `"old-name": "new-name"` to `tools/moved_shows.json` in the same pull request; the build turns the old address into a redirect page and leaves it out of the sitemap.
 - **The street-level home location must not appear** anywhere in the code or comments.
 
 ## Missed connections

@@ -5,8 +5,10 @@ Run after pasting in new listings:  python3 tools/clean_shows.py
 
   1. Normalizes venue names (trims whitespace, merges known aliases).
   2. Merges duplicate listings (same date + venue with a matching bill).
-     "both" means GUNK plus another source, and keeps the GUNK wording.
-     A club night merged with an "other" row stays "club".
+     "both" means GUNK plus another source, and keeps the GUNK wording,
+     with two exceptions (see merge()): the other row's start time when it
+     has a ticket link, and the other row's fuller lineup when GUNK names
+     fewer acts. A club night merged with an "other" row stays "club".
   3. Sorts by date, then start time (after-midnight sets go last). Warns
      about rows whose date is not "YYYY-MM-DD" or falls outside the window.
   4. Regenerates AREA (venue -> area) from the GEO coordinates.
@@ -231,8 +233,52 @@ def url_rank(url):
     return 2
 
 
+def act_list(acts):
+    """Acts in billing order. A comma inside a number ("1,000 Drums") is not a separator."""
+    return [a.strip() for a in re.split(r",(?!\d{3}\b)", acts) if a.strip()]
+
+
+def act_key(a):
+    return re.sub(r"[^a-z0-9]", "", a.lower())
+
+
+def fuller_bill(gunk_acts, other_acts):
+    """The other row's lineup in its order, with GUNK's spelling for each act GUNK names.
+
+    An act matches when the names are equal, a typo apart, or one contains the
+    other ("Lip Critic (& the House of 1,000 Drums)" holds GUNK's "Lip Critic"
+    and "House of 1,000 Drums"). An act already covered by a GUNK name placed
+    earlier ("The Cuts" after "Tom Barret & the Cuts") is not repeated. Acts
+    only GUNK names go at the end.
+    """
+    g, o = act_list(gunk_acts), act_list(other_acts)
+    gk = [act_key(a) for a in g]
+    out, used = [], set()
+    for a in o:
+        k = act_key(a)
+        hits = [i for i, x in enumerate(gk)
+                if x and k and (similar(x, k) or (min(len(x), len(k)) >= 4 and (x in k or k in x)))]
+        if not hits:
+            out.append(a)
+            continue
+        for i in hits:
+            if i not in used:
+                out.append(g[i])
+                used.add(i)
+    out += [g[i] for i in range(len(g)) if i not in used]
+    return ", ".join(out)
+
+
 def merge(x, y):
-    """Fold y into x. GUNK wording wins; the other row supplies what that one lacks."""
+    """Fold y into x. GUNK wording wins; the other row supplies what that one lacks.
+
+    Two exceptions when a GUNK row meets a row from another source:
+      - Start time: if the other row has a ticket link, its start time stays
+        (GUNK often prints doors). GUNK's time is used only when the other row
+        has no link or no time.
+      - Acts: if GUNK names fewer acts, the other row's fuller lineup stays,
+        with GUNK's spelling for the acts GUNK does name (fuller_bill).
+    """
     src = merged_source(x[SRC], y[SRC])
     def gunkish(row):
         return row[SRC] in ("gunk", "both")
@@ -243,6 +289,11 @@ def merge(x, y):
     else:
         keep, other = (x, y) if len(act_set(x[ACTS])) >= len(act_set(y[ACTS])) else (y, x)
     out = list(keep)
+    if gunkish(keep) and not gunkish(other):
+        if other[URL] and other[TIME]:
+            out[TIME] = other[TIME]
+        if len(act_list(keep[ACTS])) < len(act_list(other[ACTS])):
+            out[ACTS] = fuller_bill(keep[ACTS], other[ACTS])
     for f in (TIME, NOTE, AGE, URL):
         if not out[f]:
             out[f] = other[f]

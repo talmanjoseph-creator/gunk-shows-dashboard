@@ -19,6 +19,8 @@ Show pages are permanent links. Only the pages dated inside the window
 (SHOW_META.from to SHOW_META.to) are rebuilt, so a cancelled show's page
 disappears; pages dated outside it are never touched, and their "already
 happened" note is switched on by pages.js from the date on the page.
+When a rebuild renames a page that is already live, add old -> new to
+tools/moved_shows.json; the old address then becomes a redirect page.
 Venue pages are rewritten for every venue in the current data; a venue page
 with no shows in the window is left in place so older show pages still link.
 
@@ -48,6 +50,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "shows-data.js"
 VENUES = ROOT / "tools" / "venues.json"
 LASTMOD = ROOT / "tools" / "lastmod.json"
+# Old page name -> new page name, for show pages renamed after they went live.
+MOVED = ROOT / "tools" / "moved_shows.json"
 INDEX = ROOT / "index.html"
 SITE = "https://showmenyc.nyc/"
 IMAGE = SITE + "og.png?v=3"
@@ -416,7 +420,7 @@ def build():
     today = today_ny()
 
     # ----- show pages -----
-    written, redirects = set(), {}
+    written, redirects, page_meta = set(), {}, {}
     for s, sl in zip(shows, slugs):
         written.add(sl)
         d = date.fromisoformat(s[DAY])
@@ -533,6 +537,7 @@ def build():
               'Were you there? Read or leave a missed connection →</a>\n')
         h += "      </main>\n" + END
         (ROOT / "shows" / f"{sl}.html").write_text(h, encoding="utf8")
+        page_meta[sl] = (title, desc)
         if (d.year, d.month) in LEGACY_MONTHS:
             # First row wins if two rows shared an old address, as it did then.
             redirects.setdefault(legacy_slug(s, d), (sl, title, desc))
@@ -541,6 +546,33 @@ def build():
     for old, (new, title, desc) in redirects.items():
         (ROOT / "shows" / f"{old}.html").write_text(REDIRECT.format(
             title=esc(title), desc=esc(desc), site=SITE, new=new), encoding="utf8")
+
+    # ----- redirect pages for show pages renamed after they went live -----
+    # tools/moved_shows.json maps the old page name to the new one when a show's
+    # name changed after its page was published (a merge changed its first act
+    # or start time). Pages inside the window are cleared and rebuilt on every
+    # run, so these redirects are rewritten every time too. Add an entry
+    # whenever a rebuild renames a page that is already live on the site.
+    moved = json.loads(MOVED.read_text(encoding="utf8")) if MOVED.exists() else {}
+    moved_written = 0
+    for old, new in moved.items():
+        seen = {old}
+        while new in moved and new not in written and new not in seen:  # renamed again later
+            seen.add(new)
+            new = moved[new]
+        if old in written:
+            print(f"WARNING: {old} is a show page again; moved_shows.json entry skipped", file=sys.stderr)
+            continue
+        if new in page_meta:
+            title, desc = page_meta[new]
+        elif not frm.isoformat() <= old[:10] <= to.isoformat():
+            continue  # outside the window the redirect page written earlier stays as it is
+        else:
+            print(f"WARNING: {old} moves to {new}, which has no page; no redirect written", file=sys.stderr)
+            continue
+        (ROOT / "shows" / f"{old}.html").write_text(REDIRECT.format(
+            title=esc(title), desc=esc(desc), site=SITE, new=new), encoding="utf8")
+        moved_written += 1
 
     # A redirect page outlives its show when the show is taken down (cancelled
     # or replaced). Remove a redirect page only when the page it forwards to no
@@ -642,7 +674,7 @@ def build():
         "var VENUE_MAPS = " + json.dumps(maps, ensure_ascii=False, indent=0) + ";\n", encoding="utf8")
 
     # ----- sitemap -----
-    all_shows = sorted(f.stem for f in (ROOT / "shows").glob("*.html") if re.match(r"\d{4}-\d{2}-\d{2}-", f.name))
+    all_shows = sorted(f.stem for f in (ROOT / "shows").glob("*.html") if re.match(r"\d{4}-\d{2}-\d{2}-", f.name) and f.stem not in moved)
     all_venues = sorted(f.stem for f in (ROOT / "venues").glob("*.html"))
     pages = ([(SITE, INDEX), (SITE + "missed-connections.html", ROOT / "missed-connections.html"),
               (SITE + "submit.html", ROOT / "submit.html")]
@@ -654,7 +686,7 @@ def build():
         + "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{mod[p]}</lastmod></url>\n" for u, p in pages)
         + "</urlset>\n", encoding="utf8")
 
-    print(f"pages: {len(written)} shows {frm}–{to} ({len(all_shows)} in all), {len(vslug)} venues, {len(redirects)} redirects")
+    print(f"pages: {len(written)} shows {frm}–{to} ({len(all_shows)} in all), {len(vslug)} venues, {len(redirects)} redirects, {moved_written} moved-page redirects")
     return written, vslug
 
 
