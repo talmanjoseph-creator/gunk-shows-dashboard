@@ -115,6 +115,14 @@
     "streetAddress": "146 Broadway",
     "url": "https://babysallright.com/"
   },
+  "Bad Therapy": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11218",
+    "streetAddress": "1008 Cortelyou Rd",
+    "url": "https://www.badtherapybar.com/"
+  },
   "Bar Freda": {
     "addressCountry": "US",
     "addressLocality": "Ridgewood",
@@ -384,6 +392,14 @@
     "streetAddress": "599 Johnson Ave",
     "url": "https://www.elsewhere.club/"
   },
+  "Empire Stage": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11225",
+    "streetAddress": "229 Empire Blvd",
+    "url": "https://dice.fm/venue/empire-stage-xerbk"
+  },
   "First Unitarian Congregational Society": {
     "addressCountry": "US",
     "addressLocality": "Brooklyn",
@@ -415,6 +431,14 @@
     "postalCode": "11375",
     "streetAddress": "1 Tennis Pl",
     "url": "https://foresthillsstadium.com/"
+  },
+  "Fridman Gallery": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10002",
+    "streetAddress": "169 Bowery",
+    "url": "https://www.fridmangallery.com/"
   },
   "Full Kit Garage": {
     "addressCountry": "US",
@@ -454,6 +478,14 @@
     "postalCode": "11222",
     "streetAddress": "66 Greenpoint Ave",
     "url": "https://www.greenpointcomedyclub.com/"
+  },
+  "Greenwood Cemetery": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11232",
+    "streetAddress": "500 25th St",
+    "url": "https://www.green-wood.com/"
   },
   "Guggenheim Museum": {
     "addressCountry": "US",
@@ -889,6 +921,14 @@
     "streetAddress": "490 Riverside Dr",
     "url": "https://www.trcnyc.org/"
   },
+  "Rodeo": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11225",
+    "streetAddress": "1134 President St",
+    "url": "https://www.rodeobrooklyn.com/"
+  },
   "Rodrigue's Coffee House": {
     "addressCountry": "US",
     "addressLocality": "Bronx",
@@ -1108,6 +1148,14 @@
     "streetAddress": "70 Scott Ave",
     "url": "https://www.chocolatefactoryvibes.com/"
   },
+  "The Church of St. Mary the Virgin": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10036",
+    "streetAddress": "145 W 46th St",
+    "url": "https://stmvirgin.org/"
+  },
   "The Cobra Club": {
     "addressCountry": "US",
     "addressLocality": "Brooklyn",
@@ -1325,12 +1373,28 @@
     "postalCode": "11215",
     "streetAddress": "506 5th Ave"
   },
+  "Zürcher Gallery": {
+    "addressCountry": "US",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10012",
+    "streetAddress": "33 Bleecker St",
+    "url": "https://www.galeriezurcher.com/"
+  },
   "[untitled]": {
     "addressCountry": "US",
     "addressLocality": "Brooklyn",
     "addressRegion": "NY",
     "postalCode": "11249",
     "streetAddress": "55-57 N 9th St"
+  },
+  "iBeam": {
+    "addressCountry": "US",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11215",
+    "streetAddress": "168 7th St",
+    "url": "https://www.ibeambrooklyn.com/"
   },
   "telos.haus": {
     "addressCountry": "US",

@@ -35,6 +35,11 @@ VENUE_ALIASES = {
     "Rough Trade": "Rough Trade NYC",
     "Footlight Underground at The Windjammer": "Windjammer",
     "99 Scott - Dedro, Shankz, Matty Chiuch": "99 Scott",
+    "The Gutter Brooklyn": "The Gutter",
+    "Living Gallery": "The Living Gallery",
+    "First Unitarian Church": "First Unitarian Congregational Society",
+    "Dada Bar": "Dada",
+    "Property is Theft": "Property Is Theft",
 }
 # Note to add when an alias carried information the canonical name drops.
 ALIAS_NOTES = {"Footlight Underground at The Windjammer": "Footlight Underground presents"}
