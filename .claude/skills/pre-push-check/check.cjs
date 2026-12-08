@@ -71,7 +71,6 @@ async function checkViewport(browser, base, vp) {
     const sec = document.querySelector("section.day.tonight");
     const head = sec && (sec.querySelector(".day-head") || sec);
     const stale = document.getElementById("staleNote");
-    const links = [...document.querySelectorAll('#days a[href^="shows/"]')].map((a) => a.getAttribute("href").split(/[?#]/)[0]);
     return {
       barBottom: bar ? bar.getBoundingClientRect().bottom : null,
       today: sec ? sec.id : null,
@@ -79,8 +78,14 @@ async function checkViewport(browser, base, vp) {
       headTop: head ? head.getBoundingClientRect().top : null,
       vh: window.innerHeight,
       stale: !!(stale && !stale.hidden),
-      links,
     };
+  });
+  await page.screenshot({ path: path.join(require("os").tmpdir(), `pre-push-${vp.name}.png`) });
+  // Earlier dates' rows are only built once they are shown, so open them before collecting the links.
+  info.links = await page.evaluate(() => {
+    const pt = document.getElementById("pastToggle");
+    if (pt && !pt.hidden && pt.getAttribute("aria-expanded") !== "true") pt.click();
+    return [...document.querySelectorAll('#days a[href^="shows/"]')].map((a) => a.getAttribute("href").split(/[?#]/)[0]);
   });
 
   if (info.barBottom === null) fails.push("sticky bar (.controls) not found");
@@ -97,7 +102,6 @@ async function checkViewport(browser, base, vp) {
   const missing = [...new Set(info.links)].filter((h) => !fs.existsSync(path.join(ROOT, h)));
   if (missing.length) fails.push(`${missing.length} show link(s) point at pages that do not exist (slug drift or pages not rebuilt), e.g. ${missing.slice(0, 3).join(", ")}`);
 
-  await page.screenshot({ path: path.join(require("os").tmpdir(), `pre-push-${vp.name}.png`) });
   await ctx.close();
   return { fails, warns, today: info.today, links: info.links.length };
 }
