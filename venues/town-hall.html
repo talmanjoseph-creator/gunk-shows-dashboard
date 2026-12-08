@@ -17,11 +17,33 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath fill='%23ff4d4d' d='M3 29V17h6v12zM10 29V11l6-3v21zM17 29V13h2V8h1V3h1v5h1v5h2v16zM25 29V19h4v10z'/%3E%3C/svg%3E" />
+    <script>
+    (function () {
+      try {
+        // Today's date in New York; the night runs until 4 AM (same rule as pages.js).
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric",
+          day: "numeric", hour: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+        var d = new Date(Date.UTC(o.year, o.month - 1, o.day, o.hour % 24));
+        d.setUTCHours(d.getUTCHours() - 4);
+        var today = d.toISOString().slice(0, 10);
+        var D = ["2026-11-04", "2026-11-05", "2026-11-06", "2026-11-08", "2026-11-15", "2026-11-17", "2026-11-19", "2026-11-20", "2026-12-03", "2026-12-04", "2026-12-06", "2026-12-11", "2026-12-12"];
+        var past = D.filter(function (k) { return k < today; });
+        if (past.length && past.length < D.length) {
+          var s = document.createElement("style");
+          s.id = "prefold";
+          s.textContent = past.map(function (k) { return '#venueRows li[data-date="' + k + '"]'; }).join(",") + "{display:none}";
+          document.head.appendChild(s);
+        }
+      } catch (e) {}
+    })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../pages.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "Town Hall", "url": "https://showmenyc.nyc/venues/town-hall.html", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}, "sameAs": "https://thetownhall.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.7560872, "longitude": -73.9845642}, "event": [{"@type": "MusicEvent", "name": "Jim James (solo acoustic), Ken Pomeroy", "startDate": "2026-12-03T20:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-03-town-hall-jim-james-solo-acoustic-800pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Ana Gasteyer", "startDate": "2026-12-04T20:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-04-town-hall-ana-gasteyer-800pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Martha Wainwright, Rufus Wainwright, Cyndi Lauper, Alice Phoebe Lou", "startDate": "2026-12-06T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-06-town-hall-martha-wainwright-700pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Fran Lebowitz", "startDate": "2026-12-11T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-11-town-hall-fran-lebowitz-700pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Fran Lebowitz", "startDate": "2026-12-12T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-12-town-hall-fran-lebowitz-700pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "Town Hall", "url": "https://showmenyc.nyc/venues/town-hall.html", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}, "sameAs": "https://thetownhall.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.7560872, "longitude": -73.9845642}, "event": [{"@type": "MusicEvent", "name": "Fran Lebowitz", "startDate": "2026-12-11T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-11-town-hall-fran-lebowitz-700pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Fran Lebowitz", "startDate": "2026-12-12T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-12-town-hall-fran-lebowitz-700pm.html", "location": {"@type": "Place", "name": "Town Hall", "address": {"@type": "PostalAddress", "streetAddress": "123 W 43rd St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}]}</script>
   </head>
   <body data-kind="venue">
     <div class="wrap">

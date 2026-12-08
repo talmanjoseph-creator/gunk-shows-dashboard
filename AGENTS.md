@@ -10,7 +10,7 @@ More than one person and more than one AI agent push to this repo. Read this bef
 
 ## How the site is laid out
 
-- `index.html` — markup, styles and script. It contains **no listings and nothing date-specific**.
+- `index.html` — markup, styles and script. It contains **no listings and nothing date-specific**, except what `tools/build_pages.py` writes into it: the plain venue/show links and the masthead's line of totals (`mastMeta`, the same text the page script writes there).
 - `shows-data.js` — all listings data: `SHOW_META` (`from` / `to` as `"YYYY-MM-DD"`), `SHOWS` (each row starts with the night as `"YYYY-MM-DD"`), `GEO`, `AREA`. Listings go here, not in `index.html`.
 - `tools/clean_shows.py` — run it after changing `shows-data.js`. It merges venue spellings, removes duplicates, sorts by date and start time, regenerates `AREA`, and unwraps affiliate ticket links.
 - `shows/` and `venues/` — one generated page per show and per venue. **Never edit these by hand**; `tools/build_pages.py` rewrites show pages dated inside the window and every venue page from `shows-data.js`, and `tools/clean_shows.py` runs it automatically. Pages dated outside the window stay. If you change the data, the pages must be regenerated in the same pull request.

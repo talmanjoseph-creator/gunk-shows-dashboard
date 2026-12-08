@@ -17,11 +17,33 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath fill='%23ff4d4d' d='M3 29V17h6v12zM10 29V11l6-3v21zM17 29V13h2V8h1V3h1v5h1v5h2v16zM25 29V19h4v10z'/%3E%3C/svg%3E" />
+    <script>
+    (function () {
+      try {
+        // Today's date in New York; the night runs until 4 AM (same rule as pages.js).
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric",
+          day: "numeric", hour: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+        var d = new Date(Date.UTC(o.year, o.month - 1, o.day, o.hour % 24));
+        d.setUTCHours(d.getUTCHours() - 4);
+        var today = d.toISOString().slice(0, 10);
+        var D = ["2026-11-04", "2026-11-14", "2026-11-19", "2026-12-03", "2026-12-07", "2026-12-10", "2026-12-11", "2026-12-18"];
+        var past = D.filter(function (k) { return k < today; });
+        if (past.length && past.length < D.length) {
+          var s = document.createElement("style");
+          s.id = "prefold";
+          s.textContent = past.map(function (k) { return '#venueRows li[data-date="' + k + '"]'; }).join(",") + "{display:none}";
+          document.head.appendChild(s);
+        }
+      } catch (e) {}
+    })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../pages.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "Carnegie Hall", "url": "https://showmenyc.nyc/venues/carnegie-hall.html", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}, "sameAs": "https://www.carnegiehall.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.764938, "longitude": -73.979897}, "event": [{"@type": "MusicEvent", "name": "Renee Fleming, Bela Fleck", "startDate": "2026-12-03T20:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-03-carnegie-hall-renee-fleming-800pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "Leslie Odom Jr.", "startDate": "2026-12-07T20:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-07-carnegie-hall-leslie-odom-jr-800pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "The Mountain Goats", "startDate": "2026-12-10T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-10-carnegie-hall-the-mountain-goats-700pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "The Mountain Goats", "startDate": "2026-12-11T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-11-carnegie-hall-the-mountain-goats-700pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "esperanza spalding", "startDate": "2026-12-18T21:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-18-carnegie-hall-esperanza-spalding-900pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "Carnegie Hall", "url": "https://showmenyc.nyc/venues/carnegie-hall.html", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}, "sameAs": "https://www.carnegiehall.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.764938, "longitude": -73.979897}, "event": [{"@type": "MusicEvent", "name": "The Mountain Goats", "startDate": "2026-12-10T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-10-carnegie-hall-the-mountain-goats-700pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "The Mountain Goats", "startDate": "2026-12-11T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-11-carnegie-hall-the-mountain-goats-700pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}, {"@type": "MusicEvent", "name": "esperanza spalding", "startDate": "2026-12-18T21:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-18-carnegie-hall-esperanza-spalding-900pm.html", "location": {"@type": "Place", "name": "Carnegie Hall", "address": {"@type": "PostalAddress", "streetAddress": "881 7th Ave", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10019", "addressCountry": "US"}}}]}</script>
   </head>
   <body data-kind="venue">
     <div class="wrap">

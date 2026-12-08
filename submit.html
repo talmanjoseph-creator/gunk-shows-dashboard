@@ -32,9 +32,9 @@
         <p class="where">Free. No login. We check it, then it goes up.</p>
 
         <p class="hint" id="subSoon" hidden>Adding shows opens soon.</p>
-        <noscript><p class="hint">This form needs JavaScript.</p></noscript>
+        <noscript><style>#subForm { display: none; }</style><p class="hint">This form needs JavaScript.</p></noscript>
 
-        <form class="compose" id="subForm" hidden novalidate>
+        <form class="compose" id="subForm" novalidate>
           <label>Who's playing?
             <input id="subActs" type="text" maxlength="300" placeholder="Headliner, Support, Opener" autocomplete="off" required />
           </label>
@@ -101,7 +101,7 @@
         "use strict";
         var M = CONNECTIONS_META;
         function $(id) { return document.getElementById(id); }
-        if (!M.supabaseUrl || !M.supabaseKey) { $("subSoon").hidden = false; return; }
+        if (!M.supabaseUrl || !M.supabaseKey) { $("subForm").hidden = true; $("subSoon").hidden = false; return; }
         var API = M.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/submitted_shows";
         var form = $("subForm"), status = $("subStatus"), btn = $("subSend");
         form.hidden = false;

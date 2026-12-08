@@ -321,7 +321,7 @@ HEAD = """<!doctype html>
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath fill='%23ff4d4d' d='M3 29V17h6v12zM10 29V11l6-3v21zM17 29V13h2V8h1V3h1v5h1v5h2v16zM25 29V19h4v10z'/%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+{prefold}    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../pages.css" />{extra}
@@ -355,6 +355,33 @@ REDIRECT = """<!doctype html>
 </html>
 """
 
+# Venue pages only: hides rows for nights already over before the first paint,
+# so the list doesn't jump when pages.js folds them. pages.js removes the style
+# once it has folded the rows. DATES becomes this page's show dates as JSON.
+PREFOLD = """    <script>
+    (function () {
+      try {
+        // Today's date in New York; the night runs until 4 AM (same rule as pages.js).
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric",
+          day: "numeric", hour: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+        var d = new Date(Date.UTC(o.year, o.month - 1, o.day, o.hour % 24));
+        d.setUTCHours(d.getUTCHours() - 4);
+        var today = d.toISOString().slice(0, 10);
+        var D = DATES;
+        var past = D.filter(function (k) { return k < today; });
+        if (past.length && past.length < D.length) {
+          var s = document.createElement("style");
+          s.id = "prefold";
+          s.textContent = past.map(function (k) { return '#venueRows li[data-date="' + k + '"]'; }).join(",") + "{display:none}";
+          document.head.appendChild(s);
+        }
+      } catch (e) {}
+    })();
+    </script>
+"""
+
 TOP = """    <div class="wrap">
       <header class="top">
         <a class="brand" href="../?intro">Show&nbsp;Me&nbsp;<span>NYC</span></a>
@@ -384,6 +411,8 @@ def build():
     venues = load_venues()
     label = window_label(frm, to)
     multi = len(window_months(frm, to)) > 1
+    # The masthead's line of totals, as index.html's script writes it (all rows, as SHOWS.length counts them).
+    totals = f"{len(shows)} shows · {len({s[VENUE] for s in shows})} venues · {label}"
     outside = [s for s in shows if not frm.isoformat() <= s[DAY] <= to.isoformat()]
     if outside:
         print(f"WARNING: {len(outside)} rows fall outside {frm}–{to} and get no page "
@@ -467,7 +496,7 @@ def build():
         cal_desc = "\n".join([b for b in (age_label(s[AGE]), s[NOTE], ("Tickets: " + s[URL]) if s[URL] else "") if b]
                              + ["Listings can change — check the venue before you head out."])
 
-        h = HEAD.format(title=esc(title), desc=esc(desc), url=url, site=SITE, extra=extra)
+        h = HEAD.format(title=esc(title), desc=esc(desc), url=url, site=SITE, extra=extra, prefold="")
         h += (f'  <body data-kind="show" data-date="{d.isoformat()}" data-late="{1 if (m is not None and m < 300) else 0}" '
               f'data-save-key="{save_key}" data-show-key="{esc(key)}" data-cal-start="{cal_start}" '
               f'data-cal-title="{esc(s[ACTS] + " at " + s[VENUE])}" data-cal-venue="{esc(s[VENUE])}" '
@@ -615,7 +644,9 @@ def build():
             upcoming.append(ev)
         if upcoming:
             ld["event"] = upcoming
-        h = HEAD.format(title=esc(title), desc=esc(desc), url=url, site=SITE, extra=ld_script(ld))
+        dates = json.dumps(sorted({o[DAY] for o, _ in items}))
+        h = HEAD.format(title=esc(title), desc=esc(desc), url=url, site=SITE, extra=ld_script(ld),
+                        prefold=PREFOLD.replace("DATES", dates))
         h += '  <body data-kind="venue">\n' + TOP.format(back="../", back_label="← All shows") + "      <main>\n"
         if ar:
             h += f'        <p class="when">{AREA_NAME[ar]}</p>\n'
@@ -653,6 +684,10 @@ def build():
     page = INDEX.read_text(encoding="utf8")
     a, z = page.index(LINKS_START) + len(LINKS_START), page.index(LINKS_END)
     page = page[:a] + "\n" + lk + "      " + page[z:]
+    page, n = re.subn(r'(<p class="mast-meta" id="mastMeta">)[^<]*(</p>)',
+                      lambda m: m.group(1) + esc(totals) + m.group(2), page)
+    if n != 1:
+        raise SystemExit("index.html: expected one mastMeta line of totals")
     INDEX.write_text(page, encoding="utf8")
 
     # ----- venue pages for venues no longer in the data -----
