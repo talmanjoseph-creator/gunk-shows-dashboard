@@ -43,6 +43,7 @@
       btn.hidden = false;
       btn.addEventListener("click", function () { open = !open; paint(); });
       paint();
+      var pre = $("prefold"); if (pre) pre.parentNode.removeChild(pre);
       $("venueHead").textContent = "Coming up";
     }
     return;

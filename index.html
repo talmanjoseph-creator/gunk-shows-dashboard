@@ -134,6 +134,7 @@
       }
       .hook b { font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
       .hook:hover { background: var(--ink); color: var(--bg); }
+      .hook.pending { visibility: hidden; }
       .mast-meta { font: 500 12.5px var(--mono); color: var(--muted); margin: 14px 0 0; max-width: calc(100% - clamp(118px, 30vw, 320px) - 12px); }
 
       /* ---------- sticky bar ---------- */
@@ -215,7 +216,7 @@
       .strip {
         position: relative;
         display: flex; gap: 6px; align-items: center;
-        margin-top: 8px;
+        margin-top: 8px; min-height: 38px;
         overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
       }
       .strip::-webkit-scrollbar { display: none; }
@@ -273,9 +274,10 @@
 
       /* ---------- layout ---------- */
       .layout { display: block; }
-      #days { scroll-margin-top: var(--sticky-h); min-height: 60vh; }
+      #days { scroll-margin-top: var(--sticky-h); min-height: 100vh; display: flow-root; }
       #days:focus { outline: none; }
       .only-wide { display: none; }
+      body:not(.ready) aside { visibility: hidden; }
       @media (min-width: 960px) {
         .layout { display: grid; grid-template-columns: 1fr 250px; gap: 36px; align-items: start; }
         aside {
@@ -326,7 +328,7 @@
 
       .show {
         display: grid;
-        grid-template-columns: 74px 1fr 40px;
+        grid-template-columns: 74px minmax(0, 1fr) 40px;
         gap: 0 12px;
         padding: 9px 0 7px 2px;
         border-bottom: 1px solid var(--hair);
@@ -367,7 +369,7 @@
         text-transform: uppercase; white-space: nowrap;
       }
       .badge.age { background: var(--chip-bg); }
-      .badge.note { border-color: var(--accent); color: var(--accent); }
+      .badge.note { border-color: var(--accent); color: var(--accent); white-space: normal; border-radius: 10px; }
       .badge.near { border-style: dashed; }
       .badge.out { border-style: dotted; }
       .badge.tix {
@@ -437,7 +439,7 @@
         .mc-bar { order: 2; flex: 1 1 100%; justify-content: center; }
         .strip { margin-left: -16px; margin-right: -16px; padding: 0 16px; }
         .panel { left: -16px; right: -16px; padding-left: 16px; padding-right: 16px; }
-        .show { grid-template-columns: 62px 1fr 40px; gap: 0 8px; }
+        .show { grid-template-columns: 62px minmax(0, 1fr) 40px; gap: 0 8px; }
         .show .area-tag { display: none; } /* the Area filter covers it; rows stay short */
         .controls:not(.has-line) .result-row { display: none; }
         .show .acts { font-size: 15.5px; }
@@ -598,8 +600,8 @@
         </svg>
         <h1><a href="./?intro" aria-label="Show Me NYC, back to the top">Show Me <span class="red">NYC</span></a></h1>
         <p class="tagline">The city never sleeps. Why should you?</p>
-        <a class="hook" id="hook" href="#days" hidden></a>
-        <p class="mast-meta" id="mastMeta"></p>
+        <a class="hook pending" id="hook" href="#days"><b>0</b> shows tonight <span aria-hidden="true">↓</span></a>
+        <p class="mast-meta" id="mastMeta">1515 shows · 152 venues · Nov–Dec 2026</p>
       </header>
 
       <div class="controls" role="region" aria-label="Search and filters">
@@ -679,230 +681,6 @@
         </details>
         <details>
           <summary>Show pages for the next 7 days</summary>
-          <h3>Wednesday Dec 2</h3>
-          <ul>
-            <li><a href="shows/2026-12-02-bowery-ballroom-static-dress-600pm.html">Static Dress, I Promised The World, september is the only time i dont think of you, Car Underwater at Bowery Ballroom · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-02-mercury-lounge-the-silos-600pm.html">The Silos, Jon Langford at Mercury Lounge · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-02-babys-all-right-au-ra-630pm.html">Au/Ra, Gabby Start at Baby&#x27;s All Right · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-02-irving-plaza-turnover-630pm.html">Turnover, Nothing, Trauma Ray at Irving Plaza · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-02-le-poisson-rouge-nate-smith-630pm.html">Nate Smith, Kiefer, Carrtoons, Fonville x Fribush at (Le) Poisson Rouge · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-02-alphaville-evolfo-700pm.html">Evolfo, Aubrey Haddard (The Band), DJ Arthur Moon at Alphaville · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-brooklyn-steel-lcd-soundsystem-700pm.html">LCD Soundsystem, Cowboy Hunters at Brooklyn Steel · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-elsewhere-pupsies-700pm.html">Pupsies, Astrid at Elsewhere · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-music-hall-of-williamsburg-julien-baker-700pm.html">Julien Baker, Macseal at Music Hall of Williamsburg · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-night-club-101-night-teacher-700pm.html">Night Teacher, Thin Lear, Allen Tate at Night Club 101 · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-the-sultan-room-clover-stieve-700pm.html">Clover Stieve, Dani Sundream, Maelyn at The Sultan Room · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-tv-eye-blood-rave-700pm.html">Blood Rave, Behor, Hostility Index at TV Eye · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-union-pool-rois-700pm.html">RÓIS at Union Pool · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-light-sound-design-electronic-atlantis-700pm.html">Electronic Atlantis at Light &amp; Sound Design · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-trans-pecos-sudfa-700pm.html">Sudfa, Knotted, Oral, Natalia Catalan at Trans-Pecos · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-02-gold-sounds-fight-music-730pm.html">Fight Music, Poor York, Anna Sun at Gold Sounds · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-02-scholes-street-studio-dennis-sullivan-730pm.html">Dennis Sullivan, Bakudl Scream, More at Scholes Street Studio · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-02-brooklyn-bowl-the-hold-steady-800pm.html">The Hold Steady at Brooklyn Bowl · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-02-racket-sasha-alex-sloan-800pm.html">Sasha Alex Sloan, Macy Todd at Racket · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-02-the-wellmont-theater-jason-bonhams-led-zeppelin-eve-800pm.html">Jason Bonham&#x27;s Led Zeppelin Evening at The Wellmont Theater · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-02-mercury-lounge-chris-garneau-900pm.html">Chris Garneau, Eliot Krimsky at Mercury Lounge · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-02-babys-all-right-the-mainliners-930pm.html">The Mainliners, The Nu-Viles at Baby&#x27;s All Right · 9:30 PM</a></li>
-          </ul>
-          <h3>Thursday Dec 3</h3>
-          <ul>
-            <li><a href="shows/2026-12-03-saint-vitus-caspian-600pm.html">Caspian, Industries of the Blind, The Infinity Ring at Saint Vitus · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-03-the-meadows-the-koffin-kats-600pm.html">The Koffin Kats, Voodoo Glow Skulls, The Raging Nathans at The Meadows · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-03-house-of-yes-the-drop-630pm.html">The Drop at House of Yes · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-03-babys-all-right-the-rat-utopia-experiment-630pm.html">The Rat Utopia Experiment, Rat Sauce at Baby&#x27;s All Right · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-03-20-meadow-st-bleary-eyed-700pm.html">Bleary Eyed, Trusselina at 20 Meadow St · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-alphaville-net-loss-700pm.html">Net Loss, Club Ecology, PFFU at Alphaville · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-berlin-inhex-700pm.html">Inhex, Cult Objects, None Shall Remain, DJ Kamikaze Tomato at Berlin · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-brooklyn-steel-lcd-soundsystem-700pm.html">LCD Soundsystem, Cowboy Hunters at Brooklyn Steel · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-elsewhere-static-dress-700pm.html">Static Dress, I Promised The World, september is the only time i dont think of you, Car Underwater at Elsewhere · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-good-room-lucy-cooper-b-handy-700pm.html">LUCY (Cooper B. Handy), F.G.S. at Good Room · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-gramercy-theatre-luca-ravenna-700pm.html">Luca Ravenna at Gramercy Theatre · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-irving-plaza-venna-700pm.html">Venna, Khal!l at Irving Plaza · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-main-drag-music-ambnt-mndln-700pm.html">AMBNT MNDLN, Rat City Sunrise, Orange Caster at Main Drag Music · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-music-hall-of-williamsburg-julien-baker-700pm.html">Julien Baker, Sir Babygirl at Music Hall of Williamsburg · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-night-club-101-hayden-everett-700pm.html">Hayden Everett, Noah Pope, Lily Talmers at Night Club 101 · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-public-records-shane-butler-700pm.html">Shane Butler, Silk Fence, Strugglin&#x27; at Public Records · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-sleepwalk-van-chamberlain-700pm.html">Van Chamberlain, Tom Barret &amp; the Cuts, RPC at Sleepwalk · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-the-sultan-room-cafune-700pm.html">Cafuné at The Sultan Room · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-union-pool-rois-700pm.html">RÓIS at Union Pool · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-light-sound-design-x3butterfly-will-present-sound-700pm.html">x3butterfly will present sounds at Light &amp; Sound Design · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-03-cassette-foyer-red-730pm.html">Foyer Red, Oddy Knocky, Like a Doll at Cassette · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-03-brooklyn-bowl-the-hold-steady-800pm.html">The Hold Steady at Brooklyn Bowl · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-carnegie-hall-renee-fleming-800pm.html">Renee Fleming, Bela Fleck at Carnegie Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-the-capitol-theatre-jason-bonhams-led-zeppelin-eve-800pm.html">Jason Bonham&#x27;s Led Zeppelin Evening at The Capitol Theatre · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-town-hall-jim-james-solo-acoustic-800pm.html">Jim James (solo acoustic), Ken Pomeroy at Town Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-tv-eye-eliza-mclamb-800pm.html">Eliza McLamb, Lily Konigsberg at TV Eye · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-webster-hall-ingrid-michaelson-800pm.html">Ingrid Michaelson, A Great Big World at Webster Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-dada-george-kramarski-800pm.html">George Kramarski, Kevin Du, Andy Stone at Dada · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-the-broadway-whimbrels-800pm.html">Whimbrels, Oof, Tough Darling, Song People at The Broadway · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-03-windjammer-yairms-830pm.html">YAIRMS, Jumpy, Dusty Bill and the Tumbleweeds, Stefani Bondari at Windjammer · 8:30 PM</a></li>
-            <li><a href="shows/2026-12-03-mercury-lounge-sum-sun-900pm.html">SUM SUN, Greer Baxter at Mercury Lounge · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-03-babys-all-right-billboard-style-930pm.html">Billboard Style, Council on Foreign Relations, Sure What at Baby&#x27;s All Right · 9:30 PM</a></li>
-            <li><a href="shows/2026-12-03-night-club-101-hathway-930pm.html">Hathway, Honest Mistakes at Night Club 101 · 9:30 PM</a></li>
-            <li><a href="shows/2026-12-03-h0l0-rhythm-cartel-x-rare-heaven-1000pm.html">Rhythm Cartel x Rare Heaven at H0L0 · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-03-public-records-victor-calderone-techno-set-1030pm.html">Victor Calderone [Techno Set], Eric Umble at Public Records · 10:30 PM</a></li>
-            <li><a href="shows/2026-12-03-elsewhere-darius-1130pm.html">Darius, Orson at Elsewhere · 11:30 PM</a></li>
-          </ul>
-          <h3>Friday Dec 4</h3>
-          <ul>
-            <li><a href="shows/2026-12-04-the-record-shop-joe-melnicove-trio-400pm.html">Joe Melnicove Trio, Alex Hamburger Trio, Samantha Kochis Trio at The Record Shop · 4:00 PM</a></li>
-            <li><a href="shows/2026-12-04-rough-trade-nyc-angel-du-t-600pm.html">Angel Du$t at Rough Trade NYC · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-04-saint-vitus-xibalba-600pm.html">Xibalba, Big Boy, Division of Mind, Gemstar at Saint Vitus · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-04-mercury-lounge-people-ive-met-600pm.html">People I&#x27;ve Met at Mercury Lounge · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-04-house-of-yes-house-of-yes-xmas-spectacular-630pm.html">House of Yes XMAS SPECTACULAR! at House of Yes · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-04-babys-all-right-marianne-beaulieu-630pm.html">Marianne Beaulieu, ickypop at Baby&#x27;s All Right · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-04-erf-gallery-crate-630pm.html">Crate, Whisper Doll, Club Ecology, Nettle at ERF Gallery · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-04-webster-hall-shintaro-sakamoto-630pm.html">Shintaro Sakamoto, Hannah Cohen at Webster Hall · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-04-alphaville-postergirl-700pm.html">postergirl, Diamanta, Awful Christine at Alphaville · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-brooklyn-paramount-zulan-700pm.html">ZULAN, Sophie Gray at Brooklyn Paramount · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-irving-plaza-dogs-in-a-pile-700pm.html">Dogs In A Pile, The Band Memo at Irving Plaza · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-knockdown-center-kim-petras-700pm.html">Kim Petras, Chase Icon at Knockdown Center · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-main-drag-music-reid-paley-trio-700pm.html">Reid Paley Trio, Linnea&#x27;s Garden, Viennetta, Johnny Leitera at Main Drag Music · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-music-hall-of-williamsburg-julien-baker-700pm.html">Julien Baker, Grumpy at Music Hall of Williamsburg · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-night-club-101-lily-seabird-700pm.html">Lily Seabird, Eliza Niemi at Night Club 101 · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-purgatory-queen-of-jeans-700pm.html">QUEEN OF JEANS, Wetsuit at Purgatory · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-racket-kyle-gordon-700pm.html">Kyle Gordon at Racket · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-sleepwalk-arlo-indigo-700pm.html">Arlo Indigo, The Hugs, The Sunrisers at Sleepwalk · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-stone-circle-theatre-sammy-weissberg-700pm.html">Sammy Weissberg, Evan Wright at Stone Circle Theatre · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-bell-house-demetri-martin-700pm.html">Demetri Martin at The Bell House · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-broadway-liz-hogg-700pm.html">Liz Hogg, Jetties, SHITL&lt;3VE, Supermarket Parking Lot at The Broadway · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-sultan-room-vale-700pm.html">VALÉ, Dani Stocksdale, Seefa at The Sultan Room · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-trans-pecos-the-drin-700pm.html">The Drin, Shirese, Laughing Cocks, ZZ Haze at Trans-Pecos · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-tv-eye-heathen-axe-ft-john-dwyer-700pm.html">Heathen Axe (ft. John Dwyer), Cube at TV Eye · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-union-pool-tami-hart-700pm.html">Tami Hart, Eevie and the Echoes and the Locations, Hannah Lee Thompson, Joanie and the Chasers at Union Pool · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-bowery-palace-the-current-700pm.html">The Current, Kamila Kay at Bowery Palace · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-dada-anjali-rose-700pm.html">Anjali Rose, Holly Horan, Lily Blu at Dada · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-light-sound-design-mess-is-lore-700pm.html">Mess is Lore at Light &amp; Sound Design · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-church-of-st-mary-the-virg-gillian-walsh-700pm.html">Gillian Walsh, Tess Dworman, Tiresias at The Church of St. Mary the Virgin · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-04-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-04-cassette-simon-hanes-730pm.html">Simon Hanes, Grape Wayne, WhenWolves at Cassette · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-04-gold-sounds-pyrrhon-730pm.html">Pyrrhon, Worm Altar, Death Posession, Convulsant at Gold Sounds · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-04-bar-freda-lauren-mian-730pm.html">Lauren Mian, Plane Station at Bar Freda · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-04-ibeam-alone-not-lonely-730pm.html">Alone Not Lonely at iBeam · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-04-brooklyn-bowl-the-hold-steady-800pm.html">The Hold Steady at Brooklyn Bowl · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-brooklyn-steel-daily-bread-800pm.html">Daily Bread, ProbCause, Noetika at Brooklyn Steel · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-roulette-matthew-shipp-800pm.html">Matthew Shipp, William Parker at Roulette · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-gutter-butthole-university-800pm.html">Butthole University, Desert Sharks, Nihiloceros, Modern Holiday at The Gutter · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-town-hall-ana-gasteyer-800pm.html">Ana Gasteyer at Town Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-bad-therapy-fifth-avenue-elevated-800pm.html">Fifth Avenue Elevated at Bad Therapy · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-wonderville-swamp-ratz-800pm.html">SWAMP RATZ at Wonderville · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-04-windjammer-heretic-830pm.html">Heretic, The Weasel, Goof Goblin, Lesley Braver at Windjammer · 8:30 PM</a></li>
-            <li><a href="shows/2026-12-04-babys-all-right-anctuary-900pm.html">$ANCTUARY, Massie, first president of japan, TOKIDOKI at Baby&#x27;s All Right · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-04-mercury-lounge-toona-900pm.html">Toona, Kingsland at Mercury Lounge · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-04-h0l0-priku-more-1000pm.html">Priku + more at H0L0 · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-04-house-of-yes-house-of-grooves-eli-escobar-a-1000pm.html">House of Grooves: Eli Escobar All Night + Sissies of Mercy at House of Yes · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-04-night-club-101-la-securite-1000pm.html">La Sécurité, CDSM, Balaclava at Night Club 101 · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-04-basement-marr-n-1030pm.html">MARRØN, AMORAL, HITAM, Gabrielle Kwarteng, MATAS, Still Agua at Basement · 10:30 PM</a></li>
-            <li><a href="shows/2026-12-04-elsewhere-laylit-1100pm.html">Laylit at Elsewhere · 11:00 PM</a></li>
-            <li><a href="shows/2026-12-04-public-records-gigi-fm-1100pm.html">GiGi FM, Mui Mui / Markus Suckut, Julia Govor / e-Lite at Public Records · 11:00 PM</a></li>
-            <li><a href="shows/2026-12-04-the-wood-shop-austeria-1100pm.html">AUSTERIA, JAMiAM, aquabass, Xiranda at The Wood Shop · 11:00 PM</a></li>
-            <li><a href="shows/2026-12-04-trans-pecos-crush3d-1100pm.html">Crush3d, 4ever, Eev Frances, sh4dows, Alex Diamond at Trans-Pecos · 11:00 PM</a></li>
-            <li><a href="shows/2026-12-04-webster-hall-dj-mandy-1100pm.html">DJ Mandy at Webster Hall · 11:00 PM</a></li>
-          </ul>
-          <h3>Saturday Dec 5</h3>
-          <ul>
-            <li><a href="shows/2026-12-05-union-pool-alice-phoebe-lou-500pm.html">Alice Phoebe Lou at Union Pool · 5:00 PM</a></li>
-            <li><a href="shows/2026-12-05-the-wood-shop-temple-of-the-fuzz-witch-530pm.html">Temple of the Fuzz Witch, Restless Spirit, False Gods, Rusted Old Chain, Doom Sparkle at The Wood Shop · 5:30 PM</a></li>
-            <li><a href="shows/2026-12-05-public-records-lizzie-steiner-600pm.html">Lizzie Steiner at Public Records · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-05-berlin-nora-baier-600pm.html">Nora Baier, The Brower Sisters Band, Here Jenny at Berlin · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-05-house-of-yes-house-of-yes-xmas-spectacular-630pm.html">House of Yes XMAS SPECTACULAR! at House of Yes · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-05-babys-all-right-a-country-western-630pm.html">A Country Western, Kettle, warmachine at Baby&#x27;s All Right · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-05-saint-vitus-pig-destroyer-630pm.html">Pig Destroyer, Undeath, Couch Slut at Saint Vitus · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-05-webster-hall-dexter-and-the-moonrocks-630pm.html">Dexter and The Moonrocks, Cigarettes @ Sunset, High June at Webster Hall · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-05-property-is-theft-spoon-jackson-630pm.html">Spoon Jackson at Property Is Theft · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-05-alphaville-wiring-700pm.html">Wiring, Touchdown Jesus, Flatliner at Alphaville · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-brooklyn-paramount-bonobo-700pm.html">Bonobo, Anish Kumar at Brooklyn Paramount · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-elsewhere-malibu-700pm.html">Malibu, Kelly Moran at Elsewhere · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-elsewhere-sam-quealy-700pm.html">Sam Quealy, Jack Powers at Elsewhere · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-irving-plaza-dogs-in-a-pile-700pm.html">Dogs In A Pile, The Band Memo at Irving Plaza · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-nublu-sofia-dangelo-700pm.html">Sofia D&#x27;angelo, The Chunch, Silvie at Nublu · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-public-records-genevieve-artadi-700pm.html">Genevieve Artadi, Louis Cole, Chiquita Magic at Public Records · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-purgatory-bbymutha-700pm.html">Bbymutha, MegaGoneFree at Purgatory · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-stone-circle-theatre-junior-mesa-700pm.html">Junior Mesa at Stone Circle Theatre · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-the-bell-house-demetri-martin-700pm.html">Demetri Martin at The Bell House · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-the-sultan-room-octave-cat-700pm.html">Octave Cat, Peak at The Sultan Room · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-tv-eye-brainiac-700pm.html">Brainiac, PAL, Blank Account at TV Eye · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-bar-freda-buggy-700pm.html">Buggy, Funsucker, In Use, Dimboi at Bar Freda · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-light-sound-design-tarka-dawat-700pm.html">Tarka Dawat at Light &amp; Sound Design · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-mud-house-fish-hunt-700pm.html">Fish Hunt, Aggie Miller, Tex Patrello, Or Best Offer at Mud House · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-05-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-05-gold-sounds-the-smashing-times-730pm.html">The Smashing Times, Mairead Band, John Grilp, Starcleaner Reunion (DJ) at Gold Sounds · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-05-main-drag-music-london-plane-730pm.html">London Plane, Dead Leaf Echo, Admin, Topaz at Main Drag Music · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-05-house-show-kalbells-730pm.html">Kalbells, Klavenauts, Felicia Douglass at House Show · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-05-zurcher-gallery-yacouba-sissoko-730pm.html">Yacouba Sissoko at Zürcher Gallery · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-05-brooklyn-bowl-the-hold-steady-800pm.html">The Hold Steady at Brooklyn Bowl · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-brooklyn-steel-daily-bread-800pm.html">Daily Bread, Steller, Motifv at Brooklyn Steel · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-hart-bar-puke-pisstols-800pm.html">Puke Pisstols, Tober Lions, Natron Boys at Hart Bar · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-music-hall-of-williamsburg-tv-on-the-radio-800pm.html">TV On The Radio at Music Hall of Williamsburg · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-pianos-the-streetlamp-800pm.html">The Streetlamp, Eli Yacinthe at Pianos · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-rubulad-her-side-of-the-bed-800pm.html">Her Side Of The Bed, My Guitar Is Trying To Kill Me, Running For Beginners, Peachole at Rubulad · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-starland-ballroom-streetlight-manifesto-800pm.html">Streetlight Manifesto, Hell Beach at Starland Ballroom · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-the-broadway-kontusion-800pm.html">Kontusion, Love &amp; Compassion, Satanic Magick, ZONE at The Broadway · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-union-pool-alice-phoebe-lou-800pm.html">Alice Phoebe Lou at Union Pool · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-empire-stage-function-01-coca-therapy-800pm.html">Function 01: CoCA Therapy at Empire Stage · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-petes-candy-store-not-your-mother-800pm.html">Not Your Mother, Parks Department, Starr Anise at Pete&#x27;s Candy Store · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-05-mercury-lounge-out-of-pocket-900pm.html">Out of Pocket at Mercury Lounge · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-05-pine-box-rock-shop-dave-ross-host-900pm.html">Dave Ross (host), JP McDade, Mia Faith-Hammond, Gastor Almonte at Pine Box Rock Shop · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-05-the-bell-house-demetri-martin-930pm.html">Demetri Martin at The Bell House · 9:30 PM</a></li>
-            <li><a href="shows/2026-12-05-h0l0-tomas-station-brett-johnson-al-1000pm.html">Tomás Station &amp; Brett Johnson (All Night Long) at H0L0 · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-05-house-of-yes-snow-ball-eelke-kleijn-live-1000pm.html">Snow Ball: Eelke Kleijn (LIVE), Alice Iguchi &amp; Sanvero at House of Yes · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-05-good-room-haai-1000pm.html">HAAi, JDH &amp; Dave P at Good Room · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-05-night-club-101-supertall-1000pm.html">Supertall, Ayegy at Night Club 101 · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-05-pacha-new-york-damian-lazarus-1000pm.html">Damian Lazarus, Maceo Plex at Pacha New York · 10:00 PM</a></li>
-            <li><a href="shows/2026-12-05-elsewhere-dost-elsewhere-takeover-1030pm.html">DOST ELSEWHERE TAKEOVER at Elsewhere · 10:30 PM</a></li>
-            <li><a href="shows/2026-12-05-basement-ron-like-hell-b2b-ryan-smith-1030pm.html">Ron Like Hell B2b Ryan Smith, Shaun J. Wright, Dee Diggs, Mx. Blaire at Basement · 10:30 PM</a></li>
-            <li><a href="shows/2026-12-05-public-records-timmy-regisford-1100pm.html">Timmy Regisford, Lovie / GE-OLOGY at Public Records · 11:00 PM</a></li>
-            <li><a href="shows/2026-12-05-knockdown-center-bonobo-dj-set-1100pm.html">Bonobo (DJ set), Anish Kumar, BRUX at Knockdown Center · 11:00 PM</a></li>
-          </ul>
-          <h3>Sunday Dec 6</h3>
-          <ul>
-            <li><a href="shows/2026-12-06-greenwood-cemetery-conifers-200pm.html">Conifers at Greenwood Cemetery · 2:00 PM</a></li>
-            <li><a href="shows/2026-12-06-public-records-jeffrey-sfire-scotia-400pm.html">Jeffrey Sfire &amp; Scotia, Love Letters, performance by Kandi Milk at Public Records · 4:00 PM</a></li>
-            <li><a href="shows/2026-12-06-greenwood-cemetery-conifers-400pm.html">Conifers at Greenwood Cemetery · 4:00 PM</a></li>
-            <li><a href="shows/2026-12-06-lucindas-emma-harner-530pm.html">Emma Harner at Lucinda&#x27;s · 5:30 PM</a></li>
-            <li><a href="shows/2026-12-06-the-bitter-end-suzanne-vega-in-conversation-530pm.html">Suzanne Vega (in conversation) at The Bitter End · 5:30 PM</a></li>
-            <li><a href="shows/2026-12-06-berlin-syd-hudson-600pm.html">Syd Hudson, Daughter Superior, Sophia Shi at Berlin · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-06-cassette-qi-ming-630pm.html">Qi Ming, Dionne van den Berg, Glacial Humming, Olivia Mancuso at Cassette · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-06-le-poisson-rouge-friendship-630pm.html">Friendship, Charlotte Cornfield, More Eaze at (Le) Poisson Rouge · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-06-saint-vitus-pig-destroyer-630pm.html">Pig Destroyer, Undeath, Couch Slut at Saint Vitus · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-06-the-wood-shop-psycroptic-630pm.html">Psycroptic, Inferi, Cognitive, Summoning the Lich, The Red Mass Ritual at The Wood Shop · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-06-webster-hall-dexter-and-the-moonrocks-630pm.html">Dexter and The Moonrocks, Cigarettes @ Sunset, High June at Webster Hall · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-06-alphaville-evolfo-700pm.html">Evolfo, Secret Family, Abby Jeanne and the Shadowband, Low Noon at Alphaville · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-elsewhere-daine-700pm.html">daine, Eilish Constance at Elsewhere · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-first-unitarian-congregational-zoe-keating-700pm.html">Zoe Keating at First Unitarian Congregational Society · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-pianos-talibam-700pm.html">Talibam!, Bryan Eubanks, Todd Capp, Claire Rose Jackson at Pianos · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-pianos-kennedy-mann-700pm.html">Kennedy Mann, Raavi, Reality Enjoyer, noah lloyd sparks at Pianos · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-public-records-laura-itandehui-700pm.html">Laura Itandehui at Public Records · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-stone-circle-theatre-junior-mesa-700pm.html">Junior Mesa at Stone Circle Theatre · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-town-hall-martha-wainwright-700pm.html">Martha Wainwright, Rufus Wainwright, Cyndi Lauper, Alice Phoebe Lou at Town Hall · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-trans-pecos-zoume-700pm.html">Zoume, L-Punk, Caitlin Starr, Cyderian Son, Subi Against The World at Trans-Pecos · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-tv-eye-brainiac-700pm.html">Brainiac, 95 Bulls, PAL at TV Eye · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-union-pool-real-young-700pm.html">Real Young, Lazy Horse at Union Pool · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-warsaw-mr-cutts-700pm.html">Mr Cutts at Warsaw · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-scholes-street-studio-anti-social-music-700pm.html">Anti-Social Music at Scholes Street Studio · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-06-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-06-national-sawdust-s-carey-730pm.html">S. Carey, Hrishikesh Hirway at National Sawdust · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-06-music-hall-of-williamsburg-tv-on-the-radio-800pm.html">TV On The Radio at Music Hall of Williamsburg · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-06-sony-hall-sun-kil-moon-800pm.html">Sun Kil Moon at Sony Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-06-purgatory-ugly-ones-800pm.html">Ugly Ones, Lovervoid, Figure of Fun, Psychic of Orange at Purgatory · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-06-wonderville-no-david-800pm.html">No David, Both, Mandy&#x27;s Dreaming at Wonderville · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-06-petes-candy-store-nico-de-luz-830pm.html">Nico de Luz, Evan Panzer, Nira Day at Pete&#x27;s Candy Store · 8:30 PM</a></li>
-            <li><a href="shows/2026-12-06-berlin-arklight-900pm.html">Arklight, Adeline (In A Band), Seraphine&#x27;s Cleaver at Berlin · 9:00 PM</a></li>
-            <li><a href="shows/2026-12-06-babys-all-right-lake-dorn-930pm.html">Lake Dorn, Tama Gucci, Boyfriend Dick at Baby&#x27;s All Right · 9:30 PM</a></li>
-          </ul>
-          <h3>Monday Dec 7</h3>
-          <ul>
-            <li><a href="shows/2026-12-07-saint-vitus-mareux-600pm.html">Mareux, Future Nobodies at Saint Vitus · 6:00 PM</a></li>
-            <li><a href="shows/2026-12-07-le-poisson-rouge-young-m-a-630pm.html">Young M.A., Tsu Surf, Kocky Ka at (Le) Poisson Rouge · 6:30 PM</a></li>
-            <li><a href="shows/2026-12-07-brooklyn-bowl-bella-kay-700pm.html">Bella Kay, Matt Quinn, Taylor Meier at Brooklyn Bowl · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-07-sleepwalk-shepup-700pm.html">shepup, Lilith Phillips, Prachi Sinha at Sleepwalk · 7:00 PM</a></li>
-            <li><a href="shows/2026-12-07-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-07-cassette-plastic-730pm.html">Plastic, Andrew Danforth, Warren &quot;Trae&quot; Crudup and Ayumi Ishito at Cassette · 7:30 PM</a></li>
-            <li><a href="shows/2026-12-07-carnegie-hall-leslie-odom-jr-800pm.html">Leslie Odom Jr. at Carnegie Hall · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-07-the-bell-house-the-moth-storyslam-800pm.html">The Moth StorySLAM at The Bell House · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-07-the-broadway-ancil-airy-800pm.html">Ancil Airy, Sasha Says, Sasha Sasha, River Maxfield at The Broadway · 8:00 PM</a></li>
-            <li><a href="shows/2026-12-07-mercury-lounge-misc-900pm.html">misc., Red Girl&#x27;s Blue, Circle of Sevens at Mercury Lounge · 9:00 PM</a></li>
-          </ul>
           <h3>Tuesday Dec 8</h3>
           <ul>
             <li><a href="shows/2026-12-08-brooklyn-paramount-underoath-530pm.html">Underoath, August Burns Red, Atreyu, As Cities Burn, Emery at Brooklyn Paramount · 5:30 PM</a></li>
@@ -929,6 +707,225 @@
             <li><a href="shows/2026-12-08-wonderville-presha-900pm.html">PRESHA at Wonderville · 9:00 PM</a></li>
             <li><a href="shows/2026-12-08-babys-all-right-jeffers-insley-930pm.html">Jeffers Insley at Baby&#x27;s All Right · 9:30 PM</a></li>
             <li><a href="shows/2026-12-08-night-club-101-theadoore-1000pm.html">Theadoore, Sledding, Kevin Wulf at Night Club 101 · 10:00 PM</a></li>
+          </ul>
+          <h3>Wednesday Dec 9</h3>
+          <ul>
+            <li><a href="shows/2026-12-09-le-poisson-rouge-jackie-evans-600pm.html">Jackie Evans at (Le) Poisson Rouge · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-09-mercury-lounge-devon-gabriella-600pm.html">Devon Gabriella at Mercury Lounge · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-09-the-meadows-distant-600pm.html">Distant, Heavy//Hitter, Torn Open, Katywentmissing, Squelching OK at The Meadows · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-09-racket-bit-brigade-630pm.html">Bit Brigade at Racket · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-09-berlin-first-president-of-japan-700pm.html">first president of japan, less plugged, Mamajoe Vramajoe, Jackson Sturkey at Berlin · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-brooklyn-paramount-the-dresden-dolls-700pm.html">The Dresden Dolls at Brooklyn Paramount · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-elsewhere-toni-700pm.html">Toni, Bade at Elsewhere · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-elsewhere-they-are-gutting-a-body-of-wat-700pm.html">they are gutting a body of water, Taxidermists at Elsewhere · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-mulcahys-pub-and-concert-hall-less-than-jake-700pm.html">Less Than Jake at Mulcahy&#x27;s Pub and Concert Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-night-club-101-iluka-700pm.html">ILUKA at Night Club 101 · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-pianos-meredith-sheldon-700pm.html">Meredith Sheldon, Simon Hanes, Wolftrap at Pianos · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-public-records-advance-base-700pm.html">Advance Base, Karima Walker, bobbie at Public Records · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-sleepwalk-ok-tyler-700pm.html">Ok Tyler, Nina Luna at Sleepwalk · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-the-sultan-room-jady-700pm.html">Jady at The Sultan Room · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-tv-eye-aim-for-the-bushes-700pm.html">Aim for the Bushes, Skeeter de Milo, Pair of Sloths, Mo Yung at TV Eye · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-warsaw-eloise-700pm.html">Eloise, Amelie Lucille at Warsaw · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-purgatory-bruiser-and-bicycle-700pm.html">Bruiser and Bicycle, BOYSCOUTMARIE, Debbie Dopamine, Houndsteeth at Purgatory · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-the-gutter-dan-miraldi-700pm.html">Dan Miraldi, IVK, Robert Gay and the Alarms, Pete Mancini at The Gutter · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-09-bar-freda-latest-face-730pm.html">Latest Face, Francis Rowland, Tuskers at Bar Freda · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-09-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-09-gold-sounds-suburban-drugs-730pm.html">Suburban Drugs, Lather, It&#x27;s Worse at Gold Sounds · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-09-brooklyn-bowl-puss-n-boots-800pm.html">Puss N Boots at Brooklyn Bowl · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-09-the-broadway-wieuca-800pm.html">Wieuca at The Broadway · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-09-webster-hall-shakey-graves-800pm.html">Shakey Graves, Jobi Riccio at Webster Hall · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-09-the-stone-ikue-mori-830pm.html">Ikue Mori, Yuka Honda, Brian Chase at The Stone · 8:30 PM</a></li>
+            <li><a href="shows/2026-12-09-mercury-lounge-devkota-900pm.html">Devkota at Mercury Lounge · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-09-berlin-not-that-famous-900pm.html">Not That Famous at Berlin · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-09-joes-pub-alice-smith-930pm.html">Alice Smith at Joe&#x27;s Pub · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-09-night-club-101-joey-cash-930pm.html">Joey Cash, DGNR8 at Night Club 101 · 9:30 PM</a></li>
+          </ul>
+          <h3>Thursday Dec 10</h3>
+          <ul>
+            <li><a href="shows/2026-12-10-main-drag-music-moon-sand-land-100pm.html">Moon Sand Land, Freyja, Picture Show at Main Drag Music · 1:00 PM</a></li>
+            <li><a href="shows/2026-12-10-saint-vitus-emma-ruth-rundle-600pm.html">Emma Ruth Rundle, Cinder Well at Saint Vitus · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-10-house-of-yes-house-of-yes-xmas-spectacular-630pm.html">House of Yes XMAS SPECTACULAR! at House of Yes · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-10-babys-all-right-stevie-bill-630pm.html">Stevie Bill at Baby&#x27;s All Right · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-10-bar-freda-scrapper-700pm.html">Scrapper, Gus &amp; The TV, Catie Lausten at Bar Freda · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-carnegie-hall-the-mountain-goats-700pm.html">The Mountain Goats at Carnegie Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-knockdown-center-lcd-soundsystem-700pm.html">LCD Soundsystem, Victoryland at Knockdown Center · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-le-poisson-rouge-steven-page-700pm.html">Steven Page at (Le) Poisson Rouge · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-night-club-101-chase-elodia-700pm.html">Chase Elodia, Anjoli Simone, Elora at Night Club 101 · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-palladium-times-square-gwar-700pm.html">GWAR, Midnight, Mac Sabbath, X-Cops at Palladium Times Square · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-pianos-xol-meissner-700pm.html">Xol Meissner, Glasser, UCC Harlo at Pianos · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-public-records-josh-johnson-700pm.html">Josh Johnson, Anna Butterss, Ben Lumsdaine at Public Records · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-st-ann-the-holy-trinity-gallant-700pm.html">Gallant at St. Ann &amp; The Holy Trinity · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-tv-eye-deaf-club-700pm.html">Deaf Club at TV Eye · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-union-pool-manas-700pm.html">Manas, Black Myths at Union Pool · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-warsaw-they-are-gutting-a-body-of-wat-700pm.html">they are gutting a body of water, Taxidermists at Warsaw · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-webster-hall-chicks-in-the-office-700pm.html">Chicks in the Office at Webster Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-light-sound-design-four-windows-at-night-700pm.html">Four Windows at Night at Light &amp; Sound Design · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-10-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-10-gold-sounds-love-of-everything-730pm.html">Love of Everything, True Summit, Animal Surrender at Gold Sounds · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-10-scholes-street-studio-ameplos-trio-730pm.html">Ameplos Trio at Scholes Street Studio · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-10-h0l0-technical-difficulties-800pm.html">Technical Difficulties at H0L0 · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-10-brooklyn-steel-rhye-800pm.html">Rhye at Brooklyn Steel · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-10-purgatory-elijah-berlow-800pm.html">Elijah Berlow, Caroline Kuhn, Vincent Randazzo at Purgatory · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-10-the-broadway-prairie-princess-800pm.html">Prairie Princess, Too Many Horses, Zoë Pete Ford at The Broadway · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-10-zurcher-gallery-bahar-badiei-800pm.html">Bahar Badiei, Niloufar Shiri at Zürcher Gallery · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-10-windjammer-dinner-walk-830pm.html">Dinner Walk, Mumble Corpse, The Bum Babies at Windjammer · 8:30 PM</a></li>
+            <li><a href="shows/2026-12-10-house-of-yes-tramp-stamp-900pm.html">Tramp Stamp at House of Yes · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-10-mercury-lounge-joe-jordan-900pm.html">Joe Jordan at Mercury Lounge · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-10-wonderville-airraman-900pm.html">AirRaman, Nate Vivacqua, Kai Blanchard, DJ DEEM at Wonderville · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-10-saint-vitus-emma-ruth-rundle-915pm.html">Emma Ruth Rundle, Cinder Well at Saint Vitus · 9:15 PM</a></li>
+            <li><a href="shows/2026-12-10-bowery-palace-reigning-sound-930pm.html">Reigning Sound, Country Westerns at Bowery Palace · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-10-night-club-101-chloe-scarlett-1000pm.html">Chloe Scarlett, $quib, Grey Li, June &amp; Her Band at Night Club 101 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-10-silo-brooklyn-nero-dj-set-1000pm.html">Nero (DJ set) at SILO Brooklyn · 10:00 PM</a></li>
+          </ul>
+          <h3>Friday Dec 11</h3>
+          <ul>
+            <li><a href="shows/2026-12-11-mercury-lounge-tall-heights-600pm.html">Tall Heights at Mercury Lounge · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-11-saint-vitus-darkest-hour-600pm.html">Darkest Hour, Judiciary, Nehemiah, Justifications at Saint Vitus · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-11-property-is-theft-home-blitz-600pm.html">Home Blitz, Van Goth, Clock Serum, Donna Allen at Property Is Theft · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-11-house-of-yes-house-of-yes-xmas-spectacular-630pm.html">House of Yes XMAS SPECTACULAR! at House of Yes · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-11-le-poisson-rouge-king-buffalo-630pm.html">King Buffalo, Handsome Jack at (Le) Poisson Rouge · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-11-webster-hall-lucy-bedroque-630pm.html">Lucy Bedroque, Pinponpanpon at Webster Hall · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-11-alphaville-colebrooke-700pm.html">Colebrooke at Alphaville · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-babys-all-right-whitmer-thomas-700pm.html">Whitmer Thomas, Clay Tatum at Baby&#x27;s All Right · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-beacon-theatre-jerry-seinfeld-700pm.html">Jerry Seinfeld at Beacon Theatre · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-brooklyn-paramount-tinlicker-700pm.html">Tinlicker, Helsloot at Brooklyn Paramount · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-carnegie-hall-the-mountain-goats-700pm.html">The Mountain Goats at Carnegie Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-crown-hill-theatre-valerie-june-700pm.html">Valerie June at Crown Hill Theatre · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-elsewhere-mark-william-lewis-700pm.html">Mark William Lewis, Slauson Malone 1, Operelly, Holidays in United States, Ivy Knight, Anysia Kym at Elsewhere · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-irving-plaza-jesse-malin-annual-holiday-sho-700pm.html">Jesse Malin (annual holiday show), Fantastic Cat, Rickie Lee Jones, Lenny Kaye, Theo Kogan, Jimmy G., Vinny Stigma, Eugene Hutz, Felice Rosser, and more! at Irving Plaza · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-knockdown-center-lcd-soundsystem-700pm.html">LCD Soundsystem, Victoryland at Knockdown Center · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-madison-square-garden-sombr-700pm.html">sombr, Alex Warren, Charlie Puth, Hilary Duff, Teddy Swims, Sienna Spiro, TXT, Yeonjun, Stella Lefty, Freya Skye, Bella Kay, The Beaches at Madison Square Garden · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-night-club-101-emma-who-700pm.html">emma who?, Saran Devoe at Night Club 101 · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-public-records-iiisa-700pm.html">iiisa, Efrain Rozas, Mira Mira at Public Records · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-purgatory-rosie-tucker-700pm.html">Rosie Tucker at Purgatory · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-gutter-arklight-700pm.html">Arklight, True Summit, Qirl, Tungsten Beach at The Gutter · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-meadows-baby-jane-700pm.html">Baby Jane at The Meadows · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-wood-shop-low-presh-700pm.html">Low Presh, Ceylon Sailor, The Planes, Sheffer Stephens at The Wood Shop · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-town-hall-fran-lebowitz-700pm.html">Fran Lebowitz at Town Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-tv-eye-ulcer-700pm.html">Ulcer, Destruct, No Fucker, Psycho Terrorist Despair System at TV Eye · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-union-pool-angela-autumn-700pm.html">Angela Autumn, Ramsey Thornton at Union Pool · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-dada-abey-lin-700pm.html">Abey Lin, Connor Leimer, Nani Lin at Dada · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-light-sound-design-four-windows-at-night-700pm.html">Four Windows at Night at Light &amp; Sound Design · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-living-gallery-wet-chris-700pm.html">Wet Chris, My Friend Shawn, Paper Fig, Pooky Poo at The Living Gallery · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-rodeo-arcadia-more-feat-mj-upstairs-700pm.html">ARCADIA &amp; More! feat MJ Upstairs at Rodeo · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-stone-circle-theatre-angels-frequency-an-indie-wint-700pm.html">Angel&#x27;s Frequency: An Indie Winter&#x27;s Eve at Stone Circle Theatre · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-wonderville-punk-show-700pm.html">PUNK SHOW at Wonderville · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-11-bar-freda-diying-breed-730pm.html">DIYing Breed, Bowhead, Hostile Class at Bar Freda · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-11-bowery-ballroom-yo-la-tengo-730pm.html">Yo La Tengo, Special Guests at Bowery Ballroom · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-11-gold-sounds-halo3-730pm.html">Halo3, En Plastic, Dream Share, Shea on Air, Tembien at Gold Sounds · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-11-starland-ballroom-taking-back-sunday-730pm.html">Taking Back Sunday, Anxious, Wall Carpets at Starland Ballroom · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-11-hart-bar-atrophy-wife-730pm.html">Atrophy Wife, Suroor, ultra deluxe, Ok, Cuddle at Hart Bar · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-11-japan-society-kaoru-watanabe-800pm.html">Kaoru Watanabe, KITE (Suzanne Kite) at Japan Society · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-11-silver-lining-lounge-florrie-800pm.html">Florrie at Silver Lining Lounge · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-capitol-theatre-the-waterboys-800pm.html">The Waterboys, Steve Earle at The Capitol Theatre · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-11-windjammer-future-waves-830pm.html">Future Waves, Big Telll, Rivercult, Think Tank at Windjammer · 8:30 PM</a></li>
+            <li><a href="shows/2026-12-11-elsewhere-bloodsports-900pm.html">bloodsports at Elsewhere · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-11-babys-all-right-amiture-music-900pm.html">AMITURE MUSIC, Alma, Nara&#x27;s Room at Baby&#x27;s All Right · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-11-mercury-lounge-bimbo-summit-900pm.html">Bimbo Summit, The Remnants at Mercury Lounge · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-11-brooklyn-bowl-tapers-choice-930pm.html">Taper&#x27;s Choice at Brooklyn Bowl · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-11-joes-pub-alice-smith-930pm.html">Alice Smith at Joe&#x27;s Pub · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-11-light-sound-design-four-windows-at-night-930pm.html">Four Windows at Night at Light &amp; Sound Design · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-11-h0l0-kein-klub-1000pm.html">KEIN KLUB at H0L0 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-11-house-of-yes-glitterbox-inner-city-dj-kevin-1000pm.html">Glitterbox: Inner City (DJ) (Kevin Saunderson, Dantiez), Catz &#x27;N Dogz, k.tea at House of Yes · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-11-h0l0-marie-davidson-1000pm.html">Marie Davidson, Danny Daze at H0L0 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-11-night-club-101-verna-codeine-1000pm.html">Verna Codeine at Night Club 101 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-11-night-club-101-glom-1000pm.html">Glom, Mer Marcum, Joyer at Night Club 101 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-11-elsewhere-only-fire-1030pm.html">Only Fire, Reysha Rami (Live), Angel Money, flirty800 at Elsewhere · 10:30 PM</a></li>
+            <li><a href="shows/2026-12-11-basement-dj-gigola-1030pm.html">DJ Gigola, JUANA, Katie Rex, MAARA, JORKES, Physical Therapy at Basement · 10:30 PM</a></li>
+            <li><a href="shows/2026-12-11-public-records-byron-the-aquarius-1100pm.html">Byron the Aquarius, Marco Weibel / Jadon, Infinite Jess / Zotos at Public Records · 11:00 PM</a></li>
+            <li><a href="shows/2026-12-11-the-wood-shop-lens-1100pm.html">LENS, Reid Speed, On The Hunt, Skanka, ULTRA, JB MC at The Wood Shop · 11:00 PM</a></li>
+          </ul>
+          <h3>Saturday Dec 12</h3>
+          <ul>
+            <li><a href="shows/2026-12-12-light-sound-design-four-windows-at-night-330pm.html">Four Windows at Night at Light &amp; Sound Design · 3:30 PM</a></li>
+            <li><a href="shows/2026-12-12-beacon-theatre-jerry-seinfeld-500pm.html">Jerry Seinfeld at Beacon Theatre · 5:00 PM</a></li>
+            <li><a href="shows/2026-12-12-mercury-lounge-milk-bone-600pm.html">Milk &amp; Bone, Sofia D&#x27;Angelo at Mercury Lounge · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-12-saint-vitus-agriculture-600pm.html">Agriculture at Saint Vitus · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-meadows-piebald-600pm.html">Piebald, Perennial at The Meadows · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-wood-shop-mortician-600pm.html">Mortician, Immortal Suffering, Fermented Mess, Encryption, Drown In Blood at The Wood Shop · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-12-warsaw-the-bouncing-souls-600pm.html">The Bouncing Souls, The Suicide Machines, The Flatliners, The Jack Knives at Warsaw · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-12-babys-all-right-adanna-duru-630pm.html">Adanna Duru at Baby&#x27;s All Right · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-12-webster-hall-lucy-bedroque-630pm.html">Lucy Bedroque, Pinponpanpon at Webster Hall · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-12-bowery-ballroom-wild-pink-700pm.html">Wild Pink, Hiding Places at Bowery Ballroom · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-elsewhere-lip-critic-700pm.html">Lip Critic, House of 1,000 Drums, Bambara, death&#x27;s dynamic shroud, Alex Wilcox, Crippling Alcoholism, Gamelan Yowana Sari, Batala, Brooklyn United Drumline Band, Gloorp at Elsewhere · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-gold-sounds-war-on-women-700pm.html">War on Women, Make War at Gold Sounds · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-hart-bar-strudlmaus-700pm.html">strudlmaus, Stella &amp; the Rockets, Keddjra, PAULA T at Hart Bar · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-knockdown-center-lcd-soundsystem-700pm.html">LCD Soundsystem, Victoryland at Knockdown Center · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-metropolitan-museum-of-art-rebirth-brass-band-700pm.html">Rebirth Brass Band at Metropolitan Museum of Art · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-night-club-101-carter-vail-700pm.html">Carter Vail at Night Club 101 · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-palladium-times-square-story-of-the-year-700pm.html">Story of the Year, Silverstein at Palladium Times Square · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-pianos-ghostbells-700pm.html">Ghostbells, Blaklight, Ex-Hyena at Pianos · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-public-records-magic-tuber-string-band-700pm.html">Magic Tuber String Band at Public Records · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-rubulad-honeysucker-700pm.html">Honeysucker, Moogly at Rubulad · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-broadway-lapeche-700pm.html">LAPECHE, Endearments at The Broadway · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-gutter-the-placeholders-700pm.html">The [Placeholders], Dog House, Ham by the Pound at The Gutter · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-sultan-room-cor64-700pm.html">Cor64 at The Sultan Room · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-town-hall-fran-lebowitz-700pm.html">Fran Lebowitz at Town Hall · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-tv-eye-impure-700pm.html">Impure, Spirit Possession, Fire Magic at TV Eye · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-union-pool-the-last-waltz-performed-by-st-700pm.html">The Last Waltz (performed by Stagefright) at Union Pool · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-light-sound-design-four-windows-at-night-700pm.html">Four Windows at Night at Light &amp; Sound Design · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-12-city-winery-aron-730pm.html">aron! at City Winery · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-irving-plaza-smith-watt-730pm.html">Smith &amp; Watt at Irving Plaza · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-main-drag-music-crab-730pm.html">Crab, Teddy McGraw, Nostranders, Dr. Boat at Main Drag Music · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-national-sawdust-caleb-wheeler-curtis-730pm.html">Caleb Wheeler Curtis, Jason Moran at National Sawdust · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-starland-ballroom-taking-back-sunday-730pm.html">Taking Back Sunday, Winona Fighter, Modern Chemistry at Starland Ballroom · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-fridman-gallery-darmstadt-at-80-festival-730pm.html">Darmstadt at 80 Festival at Fridman Gallery · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-12-beacon-theatre-jerry-seinfeld-800pm.html">Jerry Seinfeld at Beacon Theatre · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-brooklyn-bowl-matisyahu-800pm.html">Matisyahu at Brooklyn Bowl · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-brooklyn-paramount-of-the-trees-800pm.html">Of The Trees at Brooklyn Paramount · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-brooklyn-steel-jai-wolf-800pm.html">Jai Wolf, Koastle at Brooklyn Steel · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-roulette-bill-frisell-800pm.html">Bill Frisell at Roulette · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-the-capitol-theatre-gillian-welch-800pm.html">Gillian Welch, David Rawlings at The Capitol Theatre · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-12-wonderville-smash-bash-900pm.html">Smash Bash! at Wonderville · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-12-joes-pub-alice-smith-930pm.html">Alice Smith at Joe&#x27;s Pub · 9:30 PM</a></li>
+            <li><a href="shows/2026-12-12-h0l0-together-again-1000pm.html">Together Again at H0L0 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-12-good-room-alinka-1000pm.html">Alinka, James Axon, ThoughtKnot, Maddy Maia at Good Room · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-12-h0l0-musclecars-1000pm.html">Musclecars, Toribio, Love Injection at H0L0 · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-12-pacha-new-york-nic-fanciulli-1000pm.html">Nic Fanciulli at Pacha New York · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-12-babys-all-right-anna-luna-1000pm.html">Anna Luna at Baby&#x27;s All Right · 10:00 PM</a></li>
+            <li><a href="shows/2026-12-12-elsewhere-descendants-1030pm.html">DESCENDANTS at Elsewhere · 10:30 PM</a></li>
+            <li><a href="shows/2026-12-12-basement-derek-plaslaiko-1030pm.html">Derek Plaslaiko, Lauren Flax, Gusto &amp; Naeem, HONCHO, SCOTIA, S4M23 at Basement · 10:30 PM</a></li>
+            <li><a href="shows/2026-12-12-public-records-moxie-1100pm.html">Moxie, Shanti Celeste / Frank &amp; Tony / A lana at Public Records · 11:00 PM</a></li>
+            <li><a href="shows/2026-12-12-knockdown-center-horse-meat-disco-1100pm.html">Horse Meat Disco at Knockdown Center · 11:00 PM</a></li>
+            <li><a href="shows/2026-12-12-racket-amtrac-1100pm.html">Amtrac at Racket · 11:00 PM</a></li>
+            <li><a href="shows/2026-12-12-saint-vitus-ivy-oh-1100pm.html">Ivy Oh, Amores, Horrorchata at Saint Vitus · 11:00 PM</a></li>
+            <li><a href="shows/2026-12-12-house-of-yes-inner-sin-oliver-koletzki-1130pm.html">Inner Sin: Oliver Koletzki, Jenia Tarsol, Blokhina, Chaske, Hoss, Yamach at House of Yes · 11:30 PM</a></li>
+          </ul>
+          <h3>Sunday Dec 13</h3>
+          <ul>
+            <li><a href="shows/2026-12-13-mercury-lounge-last-bison-500pm.html">Last Bison at Mercury Lounge · 5:00 PM</a></li>
+            <li><a href="shows/2026-12-13-saint-vitus-whores-600pm.html">Whores, Venus Twins, Foreign Body at Saint Vitus · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-13-the-gutter-cholo-600pm.html">Cholo, Slalomville, Erostratus at The Gutter · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-13-the-wood-shop-deceased-600pm.html">Deceased, Vigil, Tombstoner, Phantasmal Rot at The Wood Shop · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-13-warsaw-tamar-braxton-600pm.html">Tamar Braxton at Warsaw · 6:00 PM</a></li>
+            <li><a href="shows/2026-12-13-house-of-yes-house-of-yes-xmas-spectacular-630pm.html">House of Yes XMAS SPECTACULAR! at House of Yes · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-13-le-poisson-rouge-bettye-lavette-630pm.html">Bettye LaVette, Etienne Stadwijk at (Le) Poisson Rouge · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-13-hart-bar-kim-dro-630pm.html">Kim &amp; Dro, Tonsil Hockey, Lizrd Women, Look at the Bones at Hart Bar · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-13-bowery-ballroom-mack-keane-700pm.html">Mack Keane at Bowery Ballroom · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-brooklyn-paramount-pink-martini-700pm.html">Pink Martini at Brooklyn Paramount · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-irving-plaza-bleood-700pm.html">bleood at Irving Plaza · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-knockdown-center-lcd-soundsystem-700pm.html">LCD Soundsystem, Victoryland at Knockdown Center · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-metropolitan-museum-of-art-rebirth-brass-band-700pm.html">Rebirth Brass Band at Metropolitan Museum of Art · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-night-club-101-bentley-anderson-700pm.html">Bentley Anderson, African American Sound Recordings, Stubborn at Night Club 101 · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-pianos-pushovers-700pm.html">Pushovers, Jason Lindner, Theoxenia at Pianos · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-racket-miniature-tigers-700pm.html">Miniature Tigers, The Booyah! Kids at Racket · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-union-pool-the-last-waltz-performed-by-st-700pm.html">The Last Waltz (performed by Stagefright) at Union Pool · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-elsewhere-into-it-over-it-700pm.html">Into It. Over It., Prawn, Sports., Soiree at Elsewhere · 7:00 PM</a></li>
+            <li><a href="shows/2026-12-13-city-winery-squirrel-nut-zippers-730pm.html">Squirrel Nut Zippers at City Winery · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-13-brooklyn-bowl-matisyahu-800pm.html">Matisyahu at Brooklyn Bowl · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-13-crossroads-penfold-800pm.html">Penfold, Cross My Heart, Outsmarting Simon at Crossroads · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-13-purgatory-fall-of-the-albatross-800pm.html">Fall Of The Albatross, Audrey Heartburn, Flesh Eater, Shrug Dealer at Purgatory · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-13-the-capitol-theatre-gillian-welch-800pm.html">Gillian Welch, David Rawlings at The Capitol Theatre · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-13-wonderville-karaoke-night-800pm.html">Karaoke Night! at Wonderville · 8:00 PM</a></li>
+            <li><a href="shows/2026-12-13-the-gutter-the-normal-colleagues-900pm.html">The Normal Colleagues, Leadpetal, Pleasure Death, Lady Lychee at The Gutter · 9:00 PM</a></li>
+            <li><a href="shows/2026-12-13-good-room-curses-1000pm.html">Curses, JDH, Andi at Good Room · 10:00 PM</a></li>
+          </ul>
+          <h3>Monday Dec 14</h3>
+          <ul>
+            <li><a href="shows/2026-12-14-babys-all-right-knife-thrower-630pm.html">Knife Thrower, Ov Love at Baby&#x27;s All Right · 6:30 PM</a></li>
+            <li><a href="shows/2026-12-14-cassette-ebba-730pm.html">EBBA, Aggie Miller, Maya Keren at Cassette · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-14-hart-bar-brady-only-730pm.html">Brady Only, Office Culture, Utah Data Center at Hart Bar · 7:30 PM</a></li>
+            <li><a href="shows/2026-12-14-mercury-lounge-your-old-droog-900pm.html">Your Old Droog at Mercury Lounge · 9:00 PM</a></li>
           </ul>
         </details>
       </section>
@@ -1301,8 +1298,10 @@
 
         // Masthead: one hook (tonight's count, linking to tonight) and one line of totals.
         var tonightInTown = SHOWS.filter(function (s) { return s[0] === todayKey && s.area !== "out"; }).length;
-        if (live && tonightInTown) {
-          var hook = $("hook");
+        var hook = $("hook");
+        if (!(live && tonightInTown)) hook.hidden = true;
+        else {
+          hook.classList.remove("pending");
           hook.href = "#d-" + todayKey;
           hook.innerHTML = "<b>" + tonightInTown + "</b> " + (tonightInTown === 1 ? "show" : "shows") + ' tonight <span aria-hidden="true">↓</span>';
           hook.hidden = false;
@@ -1784,6 +1783,7 @@
       window.addEventListener("resize", syncStickyHeight);
       // Let our scroll win over the browser's own scroll-position restore.
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      document.body.classList.add("ready");
       goToLanding();
 
       /* ---------- shows sent in by bands (submit.html) ----------

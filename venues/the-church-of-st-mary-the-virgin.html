@@ -17,11 +17,33 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath fill='%23ff4d4d' d='M3 29V17h6v12zM10 29V11l6-3v21zM17 29V13h2V8h1V3h1v5h1v5h2v16zM25 29V19h4v10z'/%3E%3C/svg%3E" />
+    <script>
+    (function () {
+      try {
+        // Today's date in New York; the night runs until 4 AM (same rule as pages.js).
+        var o = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric",
+          day: "numeric", hour: "numeric", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+        var d = new Date(Date.UTC(o.year, o.month - 1, o.day, o.hour % 24));
+        d.setUTCHours(d.getUTCHours() - 4);
+        var today = d.toISOString().slice(0, 10);
+        var D = ["2026-12-04"];
+        var past = D.filter(function (k) { return k < today; });
+        if (past.length && past.length < D.length) {
+          var s = document.createElement("style");
+          s.id = "prefold";
+          s.textContent = past.map(function (k) { return '#venueRows li[data-date="' + k + '"]'; }).join(",") + "{display:none}";
+          document.head.appendChild(s);
+        }
+      } catch (e) {}
+    })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../pages.css" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "The Church of St. Mary the Virgin", "url": "https://showmenyc.nyc/venues/the-church-of-st-mary-the-virgin.html", "address": {"@type": "PostalAddress", "streetAddress": "145 W 46th St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}, "sameAs": "https://stmvirgin.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.757979, "longitude": -73.983496}, "event": [{"@type": "MusicEvent", "name": "Gillian Walsh, Tess Dworman, Tiresias", "startDate": "2026-12-04T19:00:00-05:00", "url": "https://showmenyc.nyc/shows/2026-12-04-the-church-of-st-mary-the-virg-gillian-walsh-700pm.html", "location": {"@type": "Place", "name": "The Church of St. Mary the Virgin", "address": {"@type": "PostalAddress", "streetAddress": "145 W 46th St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicVenue", "name": "The Church of St. Mary the Virgin", "url": "https://showmenyc.nyc/venues/the-church-of-st-mary-the-virgin.html", "address": {"@type": "PostalAddress", "streetAddress": "145 W 46th St", "addressLocality": "New York", "addressRegion": "NY", "postalCode": "10036", "addressCountry": "US"}, "sameAs": "https://stmvirgin.org/", "geo": {"@type": "GeoCoordinates", "latitude": 40.757979, "longitude": -73.983496}}</script>
   </head>
   <body data-kind="venue">
     <div class="wrap">
