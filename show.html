@@ -53,9 +53,11 @@
             <img class="poster" id="shPoster" alt="" hidden />
             <div class="actions">
               <button class="btn" id="shImg" type="button" hidden>Save the picture</button>
+              <button class="btn" id="shStory" type="button" hidden>Share to story</button>
               <button class="btn" id="shCopyText" type="button">Copy the words</button>
               <button class="btn" id="shCopyLink" type="button">Copy the link</button>
             </div>
+            <p class="hint" id="shStoryNote" role="status" hidden>Saved. Post it to your story from your phone.</p>
             <pre class="caption" id="shCaption"></pre>
           </section>
         </div>
@@ -218,40 +220,30 @@
             save(new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }), "show-me-nyc-" + r.night + ".ics");
           });
 
-          /* ---------- the picture: a 4:5 poster drawn in the browser ---------- */
-          function poster() {
-            var W = 1080, H = 1350, pad = 84;
+          /* ---------- the pictures: a 4:5 poster and a 9:16 story, drawn in the browser ---------- */
+          var RED = "#ff4d4d", INK = "#f2f2f2", MUTED = "#9a9a9a";
+          var extra = [age, note].filter(Boolean).join(" · ");
+          var names = acts.split(/\s*,\s*/).filter(Boolean);
+          function canvas(W, H) {
             var c = document.createElement("canvas");
             c.width = W; c.height = H;
             var g = c.getContext("2d");
             if (!g) return null;
-            var RED = "#ff4d4d", INK = "#f2f2f2", MUTED = "#9a9a9a";
             g.fillStyle = "#0d0d0d"; g.fillRect(0, 0, W, H);
             g.textBaseline = "alphabetic";
-            function spaced(text, x, y, gap) { // canvas has no letter-spacing everywhere, so space by hand
-              for (var i = 0; i < text.length; i++) { g.fillText(text[i], x, y); x += g.measureText(text[i]).width + gap; }
-              return x;
-            }
-            // name
-            g.font = "900 44px Archivo, Arial, sans-serif";
-            g.fillStyle = INK; g.fillText("SHOW ME ", pad, pad + 40);
-            g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, pad + 40);
-            g.fillStyle = INK; g.fillRect(pad, pad + 64, W - pad * 2, 8);
-            // when
-            g.font = "600 40px 'IBM Plex Mono', monospace";
-            g.fillStyle = RED;
-            spaced((dateLong + (time ? " · " + time : "")).toUpperCase(), pad, pad + 170, 2);
-            // acts: one per line when they fit, as large as the space allows
-            // Text lives above the skyline: acts, then venue, then one line of extras.
-            var extra = [age, note].filter(Boolean).join(" · ");
-            var s = 1, skyTop = H - pad - 96 - 200 * s, textEnd = skyTop - 36;
-            var names = acts.split(/\s*,\s*/).filter(Boolean), maxW = W - pad * 2, top = pad + 216;
-            var room = textEnd - top - (extra ? 150 : 96);
-            function fit(text) { // shorten with an ellipsis instead of squashing the letters
-              if (g.measureText(text).width <= maxW) return text;
-              while (text.length > 1 && g.measureText(text + "…").width > maxW) text = text.slice(0, -1);
-              return text.replace(/[\s·,]+$/, "") + "…";
-            }
+            return { c: c, g: g };
+          }
+          function spaced(g, text, x, y, gap) { // canvas has no letter-spacing everywhere, so space by hand
+            for (var i = 0; i < text.length; i++) { g.fillText(text[i], x, y); x += g.measureText(text[i]).width + gap; }
+            return x;
+          }
+          function fit(g, text, maxW) { // shorten with an ellipsis instead of squashing the letters
+            if (g.measureText(text).width <= maxW) return text;
+            while (text.length > 1 && g.measureText(text + "…").width > maxW) text = text.slice(0, -1);
+            return text.replace(/[\s·,]+$/, "") + "…";
+          }
+          /* The acts, one per line when they fit, as large as room (px of height) allows. */
+          function actLines(g, maxW, room) {
             function wrap(size) {
               g.font = "900 " + size + "px Archivo, Arial, sans-serif";
               var lines = [];
@@ -271,19 +263,10 @@
             }
             var maxLines = Math.max(1, Math.floor(room / (size * 1.02)));
             if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/,?$/, "…"); }
-            g.fillStyle = INK;
-            var y = top + size * 0.86;
-            lines.forEach(function (l) { g.fillText(l, pad, y, maxW); y += size * 1.02; });
-            // where
-            y = y - size * 0.86 + 72;
-            g.font = "700 54px Archivo, Arial, sans-serif";
-            g.fillStyle = INK; g.fillText(fit(venue), pad, y);
-            if (extra) {
-              g.font = "500 32px 'IBM Plex Mono', monospace";
-              g.fillStyle = MUTED; g.fillText(fit(extra), pad, y + 54);
-            }
-            // skyline (same shapes as the masthead), sitting on a rule
-            var sx = W - pad - 480 * s, sy = skyTop;
+            return { size: size, lines: lines };
+          }
+          // Skyline (same shapes as the masthead), 480 x 200 at scale s, left edge sx, top sy.
+          function skyline(g, sx, sy, s) {
             g.fillStyle = INK;
             [[0,130,40,70],[82,140,30,60],[88,114,18,18],[89,132,2.5,8],[102.5,132,2.5,8],[118,100,64,100],[128,62,44,40],[138,38,24,26],[144,26,12,14],[148.5,2,3,26],
              [188,116,36,84],[230,74,40,126],[249,6,2,22],[276,144,44,56],[324,70,30,130],[338,42,2,30],[358,110,46,90],[366,94,30,18],[408,136,32,64],[444,100,36,100]]
@@ -293,10 +276,95 @@
               poly.forEach(function (pt, i) { g[i ? "lineTo" : "moveTo"](sx + pt[0] * s, sy + pt[1] * s); });
               g.closePath(); g.fill();
             });
-            g.fillRect(pad, sy + 200 * s, W - pad * 2, 8);
+          }
+          function poster() {
+            var W = 1080, H = 1350, pad = 84, s = 1;
+            var cv = canvas(W, H);
+            if (!cv) return null;
+            var c = cv.c, g = cv.g, maxW = W - pad * 2;
+            // name
+            g.font = "900 44px Archivo, Arial, sans-serif";
+            g.fillStyle = INK; g.fillText("SHOW ME ", pad, pad + 40);
+            g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, pad + 40);
+            g.fillStyle = INK; g.fillRect(pad, pad + 64, W - pad * 2, 8);
+            // when
+            g.font = "600 40px 'IBM Plex Mono', monospace";
+            g.fillStyle = RED;
+            spaced(g, (dateLong + (time ? " · " + time : "")).toUpperCase(), pad, pad + 170, 2);
+            // acts: one per line when they fit, as large as the space allows
+            // Text lives above the skyline: acts, then venue, then one line of extras.
+            var skyTop = H - pad - 96 - 200 * s, textEnd = skyTop - 36, top = pad + 216;
+            var acts_ = actLines(g, maxW, textEnd - top - (extra ? 150 : 96)), size = acts_.size;
+            g.fillStyle = INK;
+            var y = top + size * 0.86;
+            acts_.lines.forEach(function (l) { g.fillText(l, pad, y, maxW); y += size * 1.02; });
+            // where
+            y = y - size * 0.86 + 72;
+            g.font = "700 54px Archivo, Arial, sans-serif";
+            g.fillStyle = INK; g.fillText(fit(g, venue, maxW), pad, y);
+            if (extra) {
+              g.font = "500 32px 'IBM Plex Mono', monospace";
+              g.fillStyle = MUTED; g.fillText(fit(g, extra, maxW), pad, y + 54);
+            }
+            // skyline, sitting on a rule
+            skyline(g, W - pad - 480 * s, skyTop, s);
+            g.fillRect(pad, skyTop + 200 * s, W - pad * 2, 8);
             g.font = "500 30px 'IBM Plex Mono', monospace";
             g.fillStyle = MUTED;
             g.fillText("The city never sleeps. Why should you?", pad, H - pad - 22, maxW);
+            return c;
+          }
+
+          /* The same poster at 9:16 for an Instagram Story. The app covers the
+             top 250px and bottom 300px, so everything sits between them: the
+             poster's pieces centered as one block, the site's address under it. */
+          function story() {
+            var W = 1080, H = 1920, pad = 84, safeTop = 250, safeBottom = H - 300;
+            var cv = canvas(W, H);
+            if (!cv) return null;
+            var c = cv.c, g = cv.g, maxW = W - pad * 2;
+            var addrY = safeBottom - 30, blockEnd = addrY - 110; // address baseline; the block ends above it
+            // Heights from the block's top, as the poster spaces them: acts start at 216;
+            // venue 72 below the acts, extras 54 under it; skyline 64 below that, 200 tall,
+            // on an 8px rule; tagline 58 below the rule.
+            var below = 72 + (extra ? 54 : 0) + 64 + 200 + 8 + 58;
+            var acts_ = actLines(g, maxW, blockEnd - safeTop - 216 - below);
+            var height = 216 + acts_.lines.length * acts_.size * 1.02 + below;
+            var top = Math.round(safeTop + (blockEnd - safeTop - height) / 2);
+            // name
+            g.font = "900 44px Archivo, Arial, sans-serif";
+            g.fillStyle = INK; g.fillText("SHOW ME ", pad, top + 40);
+            g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, top + 40);
+            g.fillStyle = INK; g.fillRect(pad, top + 64, W - pad * 2, 8);
+            // when
+            g.font = "600 40px 'IBM Plex Mono', monospace";
+            g.fillStyle = RED;
+            spaced(g, (dateLong + (time ? " · " + time : "")).toUpperCase(), pad, top + 170, 2);
+            // acts
+            var size = acts_.size, y = top + 216 + size * 0.86;
+            g.font = "900 " + size + "px Archivo, Arial, sans-serif";
+            g.fillStyle = INK;
+            acts_.lines.forEach(function (l) { g.fillText(l, pad, y, maxW); y += size * 1.02; });
+            // where
+            y = y - size * 0.86 + 72;
+            g.font = "700 54px Archivo, Arial, sans-serif";
+            g.fillStyle = INK; g.fillText(fit(g, venue, maxW), pad, y);
+            if (extra) {
+              y += 54;
+              g.font = "500 32px 'IBM Plex Mono', monospace";
+              g.fillStyle = MUTED; g.fillText(fit(g, extra, maxW), pad, y);
+            }
+            // skyline on a rule, then the tagline
+            var skyTop = y + 64;
+            skyline(g, W - pad - 480, skyTop, 1);
+            g.fillRect(pad, skyTop + 200, W - pad * 2, 8);
+            g.font = "500 30px 'IBM Plex Mono', monospace";
+            g.fillStyle = MUTED;
+            g.fillText("The city never sleeps. Why should you?", pad, skyTop + 266, maxW);
+            // the address, at the foot of the safe area
+            g.font = "600 40px 'IBM Plex Mono', monospace";
+            g.fillStyle = RED;
+            spaced(g, "showmenyc.nyc", pad, addrY, 2);
             return c;
           }
           function makePoster() {
@@ -324,12 +392,41 @@
               });
             }, "image/png");
           }
+          /* The story picture is drawn with the poster, so the file is ready
+             before the tap: a share sheet opened after waiting on it would lose
+             the tap and be refused. */
+          function makeStory() {
+            var c;
+            try { c = story(); } catch (e) { c = null; }
+            if (!c || !c.toBlob) return;
+            c.toBlob(function (blob) {
+              if (!blob) return;
+              var file;
+              try { file = new File([blob], "showmenyc-story.png", { type: "image/png" }); } catch (e) { file = blob; }
+              var btn = $("shStory"), saved = $("shStoryNote");
+              function download() {
+                save(blob, "showmenyc-story.png");
+                saved.hidden = false;
+              }
+              btn.hidden = false;
+              btn.addEventListener("click", function () {
+                var can = false;
+                try { can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+                if (!can) return download();
+                // Only the file: Instagram drops a share that also carries text or a link.
+                navigator.share({ files: [file] }).catch(function (e) {
+                  if (e && e.name === "AbortError") return; // they closed the share sheet
+                  download();
+                });
+              });
+            }, "image/png");
+          }
           // Draw once the site's fonts are in, so the poster matches the page.
           var fonts = document.fonts && document.fonts.load
             ? Promise.all([document.fonts.load("900 100px Archivo"), document.fonts.load("700 54px Archivo"), document.fonts.load("600 40px 'IBM Plex Mono'"), document.fonts.load("500 32px 'IBM Plex Mono'")])
             : Promise.resolve();
           var drawn = false;
-          function once() { if (!drawn) { drawn = true; makePoster(); } }
+          function once() { if (!drawn) { drawn = true; makePoster(); makeStory(); } }
           fonts.then(once, once);
           setTimeout(once, 2500); // slow fonts: draw with what is there
         }
