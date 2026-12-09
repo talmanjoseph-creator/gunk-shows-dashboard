@@ -53,9 +53,11 @@
             <img class="poster" id="shPoster" alt="" hidden />
             <div class="actions">
               <button class="btn" id="shImg" type="button" hidden>Save the picture</button>
+              <button class="btn" id="shStory" type="button" hidden>Share to story</button>
               <button class="btn" id="shCopyText" type="button">Copy the words</button>
               <button class="btn" id="shCopyLink" type="button">Copy the link</button>
             </div>
+            <p class="hint" id="shStoryNote" role="status" hidden>Saved. Post it to your story from your phone.</p>
             <pre class="caption" id="shCaption"></pre>
           </section>
         </div>
@@ -218,9 +220,13 @@
             save(new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }), "show-me-nyc-" + r.night + ".ics");
           });
 
-          /* ---------- the picture: a 4:5 poster drawn in the browser ---------- */
-          function poster() {
-            var W = 1080, H = 1350, pad = 84;
+          /* ---------- the picture: a 4:5 poster drawn in the browser ----------
+             story = true draws the 9:16 (1080×1920) Instagram Story version: the same
+             layout, placed between Instagram's top bar (first 250px) and its reply bar
+             (last 300px), with the site's address under the tagline. */
+          function poster(story) {
+            var W = 1080, H = story ? 1920 : 1350, pad = 84;
+            var T = story ? 290 : pad, B = story ? H - 330 : H - pad; // top and bottom of the drawn area
             var c = document.createElement("canvas");
             c.width = W; c.height = H;
             var g = c.getContext("2d");
@@ -234,18 +240,18 @@
             }
             // name
             g.font = "900 44px Archivo, Arial, sans-serif";
-            g.fillStyle = INK; g.fillText("SHOW ME ", pad, pad + 40);
-            g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, pad + 40);
-            g.fillStyle = INK; g.fillRect(pad, pad + 64, W - pad * 2, 8);
+            g.fillStyle = INK; g.fillText("SHOW ME ", pad, T + 40);
+            g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, T + 40);
+            g.fillStyle = INK; g.fillRect(pad, T + 64, W - pad * 2, 8);
             // when
             g.font = "600 40px 'IBM Plex Mono', monospace";
             g.fillStyle = RED;
-            spaced((dateLong + (time ? " · " + time : "")).toUpperCase(), pad, pad + 170, 2);
+            spaced((dateLong + (time ? " · " + time : "")).toUpperCase(), pad, T + 170, 2);
             // acts: one per line when they fit, as large as the space allows
             // Text lives above the skyline: acts, then venue, then one line of extras.
             var extra = [age, note].filter(Boolean).join(" · ");
-            var s = 1, skyTop = H - pad - 96 - 200 * s, textEnd = skyTop - 36;
-            var names = acts.split(/\s*,\s*/).filter(Boolean), maxW = W - pad * 2, top = pad + 216;
+            var s = 1, skyTop = B - (story ? 148 : 96) - 200 * s, textEnd = skyTop - 36;
+            var names = acts.split(/\s*,\s*/).filter(Boolean), maxW = W - pad * 2, top = T + 216;
             var room = textEnd - top - (extra ? 150 : 96);
             function fit(text) { // shorten with an ellipsis instead of squashing the letters
               if (g.measureText(text).width <= maxW) return text;
@@ -296,7 +302,11 @@
             g.fillRect(pad, sy + 200 * s, W - pad * 2, 8);
             g.font = "500 30px 'IBM Plex Mono', monospace";
             g.fillStyle = MUTED;
-            g.fillText("The city never sleeps. Why should you?", pad, H - pad - 22, maxW);
+            if (story) {
+              g.fillText("The city never sleeps. Why should you?", pad, B - 74, maxW);
+              g.font = "600 40px 'IBM Plex Mono', monospace";
+              g.fillStyle = RED; spaced("SHOWMENYC.NYC", pad, B - 14, 4);
+            } else g.fillText("The city never sleeps. Why should you?", pad, B - 22, maxW);
             return c;
           }
           function makePoster() {
@@ -321,6 +331,32 @@
                   }
                 } catch (e) {}
                 save(blob, name);
+              });
+            }, "image/png");
+            makeStory();
+          }
+          // The story picture is made as the page loads, not on tap: iPhone Safari
+          // only opens the share sheet if share() runs straight from the tap.
+          function makeStory() {
+            var c;
+            try { c = poster(true); } catch (e) { c = null; }
+            if (!c || !c.toBlob) return;
+            c.toBlob(function (blob) {
+              if (!blob) return;
+              var name = "showmenyc-story.png", file = null;
+              try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
+              var btn = $("shStory");
+              btn.hidden = false;
+              btn.addEventListener("click", function () {
+                try {
+                  // Only the file: with text or a link alongside, Instagram can drop the picture.
+                  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file] }).catch(function () {}); // closing the sheet (AbortError) is fine
+                    return;
+                  }
+                } catch (e) {}
+                save(blob, name);
+                $("shStoryNote").hidden = false;
               });
             }, "image/png");
           }
