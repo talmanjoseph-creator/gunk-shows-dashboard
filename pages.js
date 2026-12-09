@@ -99,9 +99,120 @@
   });
   paintSave();
 
-  // Share: the phone's share sheet where there is one, otherwise copy the link.
+  /* ---------- share as an Instagram Story ----------
+     Share hands the phone's share sheet a 9:16 picture of this show (pick
+     Instagram, then Story). The picture is drawn as the page loads, because
+     iPhone Safari only opens the share sheet if share() runs straight from the
+     tap. Only the file is shared: with text or a link alongside it, Instagram
+     can drop the picture. Where files can't be shared (most desktops), or before
+     the picture is ready, Share sends the link as it did before. */
+  function text(sel) { var el = document.querySelector(sel); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function storyPicture() {
+    var when = text(".when"), acts = text("h1"), venue = text(".where .venue");
+    var extra = [].map.call(document.querySelectorAll(".tags .badge, .tags .note"), function (el) {
+      return el.textContent.replace(/\s+/g, " ").trim();
+    }).filter(Boolean).join(" · ");
+    if (!acts || !venue) return null;
+    // Kept clear of Instagram's top bar (first 250px) and reply bar (last 300px).
+    var W = 1080, H = 1920, pad = 84, T = 290, B = H - 330;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    if (!g) return null;
+    var RED = "#ff4d4d", INK = "#f2f2f2", MUTED = "#9a9a9a", maxW = W - pad * 2;
+    g.fillStyle = "#0d0d0d"; g.fillRect(0, 0, W, H);
+    g.textBaseline = "alphabetic";
+    function spaced(t, x, y, gap) { // canvas has no letter-spacing everywhere, so space by hand
+      for (var i = 0; i < t.length; i++) { g.fillText(t[i], x, y); x += g.measureText(t[i]).width + gap; }
+    }
+    function fit(t) { // shorten with an ellipsis instead of squashing the letters
+      if (g.measureText(t).width <= maxW) return t;
+      while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+      return t.replace(/[\s·,]+$/, "") + "…";
+    }
+    // name
+    g.font = "900 44px Archivo, Arial, sans-serif";
+    g.fillStyle = INK; g.fillText("SHOW ME ", pad, T + 40);
+    g.fillStyle = RED; g.fillText("NYC", pad + g.measureText("SHOW ME ").width, T + 40);
+    g.fillStyle = INK; g.fillRect(pad, T + 64, maxW, 8);
+    // when
+    g.font = "600 40px 'IBM Plex Mono', monospace";
+    g.fillStyle = RED; spaced(fit(when.toUpperCase()), pad, T + 170, 2);
+    // acts, as large as the space above the skyline allows
+    var skyTop = B - 148 - 200, top = T + 216, room = skyTop - 36 - top - (extra ? 150 : 96);
+    var names = acts.split(/\s*,\s*/).filter(Boolean);
+    function wrap(size) {
+      g.font = "900 " + size + "px Archivo, Arial, sans-serif";
+      var lines = [];
+      names.forEach(function (name, i) {
+        var words = (name.toUpperCase() + (i < names.length - 1 ? "," : "")).split(/\s+/), line = "";
+        words.forEach(function (w) {
+          var t = line ? line + " " + w : w;
+          if (line && g.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t;
+        });
+        if (line) lines.push(line);
+      });
+      return lines;
+    }
+    var size = 132, lines = wrap(size);
+    while (size > 44 && (lines.length * size * 1.02 > room || lines.some(function (l) { return g.measureText(l).width > maxW; }))) {
+      size -= 4; lines = wrap(size);
+    }
+    var maxLines = Math.max(1, Math.floor(room / (size * 1.02)));
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/,?$/, "…"); }
+    g.fillStyle = INK;
+    var y = top + size * 0.86;
+    lines.forEach(function (l) { g.fillText(l, pad, y, maxW); y += size * 1.02; });
+    // where
+    y = y - size * 0.86 + 72;
+    g.font = "700 54px Archivo, Arial, sans-serif";
+    g.fillStyle = INK; g.fillText(fit(venue), pad, y);
+    if (extra) {
+      g.font = "500 32px 'IBM Plex Mono', monospace";
+      g.fillStyle = MUTED; g.fillText(fit(extra), pad, y + 54);
+    }
+    // skyline (same shapes as the masthead), sitting on a rule
+    var sx = W - pad - 480, sy = skyTop;
+    g.fillStyle = INK;
+    [[0,130,40,70],[82,140,30,60],[88,114,18,18],[89,132,2.5,8],[102.5,132,2.5,8],[118,100,64,100],[128,62,44,40],[138,38,24,26],[144,26,12,14],[148.5,2,3,26],
+     [188,116,36,84],[230,74,40,126],[249,6,2,22],[276,144,44,56],[324,70,30,130],[338,42,2,30],[358,110,46,90],[366,94,30,18],[408,136,32,64],[444,100,36,100]]
+      .forEach(function (q) { g.fillRect(sx + q[0], sy + q[1], q[2], q[3]); });
+    [[[44,200],[44,100],[78,80],[78,200]], [[85,114],[97,101],[109,114]], [[230,74],[250,24],[270,74]]].forEach(function (poly) {
+      g.beginPath();
+      poly.forEach(function (pt, i) { g[i ? "lineTo" : "moveTo"](sx + pt[0], sy + pt[1]); });
+      g.closePath(); g.fill();
+    });
+    g.fillRect(pad, sy + 200, maxW, 8);
+    g.font = "500 30px 'IBM Plex Mono', monospace";
+    g.fillStyle = MUTED; g.fillText("The city never sleeps. Why should you?", pad, B - 74, maxW);
+    g.font = "600 40px 'IBM Plex Mono', monospace";
+    g.fillStyle = RED; spaced("SHOWMENYC.NYC", pad, B - 14, 4);
+    return c;
+  }
+  var storyFile = null;
+  function makeStory() {
+    var c;
+    try { c = storyPicture(); } catch (e) { c = null; }
+    if (!c || !c.toBlob) return;
+    c.toBlob(function (blob) {
+      if (!blob) return;
+      try {
+        var f = new File([blob], "showmenyc-story.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) storyFile = f;
+      } catch (e) {}
+    }, "image/png");
+  }
+  var fontsIn = document.fonts && document.fonts.load
+    ? Promise.all([document.fonts.load("900 100px Archivo"), document.fonts.load("700 54px Archivo"), document.fonts.load("600 40px 'IBM Plex Mono'"), document.fonts.load("500 32px 'IBM Plex Mono'")])
+    : Promise.resolve();
+  var drawn = false;
+  function drawOnce() { if (!drawn) { drawn = true; makeStory(); } }
+  fontsIn.then(drawOnce, drawOnce);
+  setTimeout(drawOnce, 2500); // slow fonts: draw with what is there
+
   var shareBtn = $("shareBtn");
   shareBtn.addEventListener("click", function () {
+    if (storyFile) { navigator.share({ files: [storyFile] }).catch(function () {}); return; } // closing the sheet is fine
     var data = { title: document.title, url: location.href };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     var done = function (t) {
